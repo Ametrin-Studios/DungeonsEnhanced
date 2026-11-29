@@ -5,6 +5,8 @@
     "26.1.2-recommended": "6.4.1",
     "1.21.4-latest": "6.3.1",
     "1.21.4-recommended": "6.3.1",
+    "1.21.1-latest": "7.0.3-beta",
+    "1.21.1-recommended": "7.0.3-beta",
     "1.20.4-latest": "5.6",
     "1.20.4-recommended": "5.6",
     "1.20.1-latest": "5.4.3",
@@ -37,6 +39,9 @@
     "6.1.1": "fixes",
     "6.1.0": "biome config via data packs",
     "6.0": "port, disable dimension checking"
+  },
+  "1.21.1": {
+    "7.0.3-beta": "1.21.1 backport"
   },
   "1.20.4": {
     "5.6": "new Dungeon Variant, loot table updates",

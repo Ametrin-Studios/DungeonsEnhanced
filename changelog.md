@@ -3,8 +3,10 @@
 - add 6 new Desert Tomb pieces
 - use blocks from Block Variants when installed
 - made Pillager Camps a little smaller
+- update German and Portuguese translations
 - requires Ametrin Structures 0.4.1-beta or above
-- required NeoForge 26.1.2.129 or above
+- (26.1) requires NeoForge 26.1.2.129 or above
+- (1.21.1) requires NeoForge 21.1.253 or above
 
 ## 7.0.2-beta
 - more unique Pale Monster Maze
