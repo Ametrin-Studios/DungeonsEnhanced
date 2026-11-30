@@ -4,7 +4,8 @@ build/
 !**/src/**/build/
 
 ### IntelliJ IDEA ###
-.idea/
+.idea/*
+!.idea/icon.png
 *.iws
 *.iml
 *.ipr
@@ -37,5 +38,3 @@ run/
 **/src/generated/**/.cache/
 repo/
 !**/src/**/repo/
-
-/Logo.xcf
