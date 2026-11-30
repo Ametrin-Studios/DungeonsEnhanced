@@ -14,7 +14,7 @@ logoFile="banner.png"
 authors="${mod_authors}"
 displayTest="MATCH_VERSION"
 description='''
-        - Explore a world worth exploring. -
+        - a world worth exploring -
 
         Minecraft is a great game, but we felt exploration was missing something.
         There are only a handful of dungeons and they are getting repetitive.
