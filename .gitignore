@@ -4,8 +4,7 @@ build/
 !**/src/**/build/
 
 ### IntelliJ IDEA ###
-.idea/*
-!.idea/icon.png
+.idea/
 *.iws
 *.iml
 *.ipr
