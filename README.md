@@ -1,3 +1,6 @@
+## Dungeons Enhanced 
+#### - a world worth exploring -
+
 Minecraft is a great game, but we felt exploration was missing something.  
 There are only a handful of dungeons and they are getting repetitive.  
 So we decided to spice things up a bit, by adding new dungeons and structures for you to explore.  
