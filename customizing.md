@@ -15,7 +15,7 @@ Dungeons Enhanced can be customized with a data pack.
 Check out [datapack.wiki](https://datapack.wiki/), [misode.github.io](https://misode.github.io/) and the [Minecraft Wiki](https://minecraft.wiki/w/Tutorial:Creating_a_data_pack) if you need help.  
 You can ask question on the [Ametrin Studios discord](https://discord.gg/Ye6WxRV2Tt) or the official [NeoForge discord](https://discord.com/invite/UvedJ9m)
 
-1. Download the [DATA-PACK-TEMPLATE](DATA-PACK-TEMPLATE) folder.
+1. Download the [DATA-PACK-TEMPLATE](DATA-PACK-TEMPLATE) folder from the branch targeting your minecraft version.
 2. Edit the files you want (see below).
 3. Delete every file you did not change.
 

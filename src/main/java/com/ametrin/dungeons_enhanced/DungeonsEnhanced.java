@@ -25,6 +25,7 @@ public final class DungeonsEnhanced {
     public DungeonsEnhanced(IEventBus modEventBus, ModContainer container) {
         modEventBus.addListener(DungeonsEnhanced::gatherData);
         modEventBus.addListener(DungeonsEnhanced::gatherDataRegistriesEntries);
+        DEItems.REGISTER.register(modEventBus);
         DEPieceSources.REGISTER.register(modEventBus);
         DEProcessorTypes.REGISTER.register(modEventBus);
     }
@@ -53,7 +54,9 @@ public final class DungeonsEnhanced {
         ;
     }
 
-    public static void gatherData(GatherDataEvent.Server event) {
+    public static void gatherData(GatherDataEvent.Client event) {
+        event.createProvider(DEModelProvider::new);
+        event.createProvider(DEItemTagsProvider::new);
         event.createProvider(DEBiomeTagsProvider::new);
         event.createProvider(DEVillagerTradesTagsProvider::new);
         event.createProvider(DEStructureTagsProvider::new);

@@ -187,13 +187,6 @@
               "skip_existing_chunks": false
             },
             {
-              "type": "minecraft:set_name",
-              "name": {
-                "translate": "filled_map.dungeons_enhanced.desert_temple"
-              },
-              "target": "item_name"
-            },
-            {
               "type": "minecraft:filtered",
               "item_filter": {
                 "predicates": {
@@ -205,7 +198,7 @@
               }
             }
           ],
-          "name": "minecraft:filled_map"
+          "name": "dungeons_enhanced:desert_temple_map"
         },
         {
           "type": "minecraft:empty",

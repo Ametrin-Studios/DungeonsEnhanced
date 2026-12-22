@@ -1,6 +1,7 @@
 package com.ametrin.dungeons_enhanced.data.provider.loot_table.chest;
 
 import com.ametrin.dungeons_enhanced.registry.DEExplorerMaps;
+import com.ametrin.dungeons_enhanced.registry.DEItems;
 import com.ametrin.dungeons_enhanced.registry.DELootTables;
 import com.ametrinstudios.ametrin.data.provider.loot_table.ExtendedLootSubProvider;
 import net.minecraft.tags.InstrumentTags;
@@ -584,11 +585,11 @@ public final class DEStructureChestLootProvider extends ExtendedLootSubProvider 
                         .add(item(Items.GOLDEN_CARROT))
                 )
                 .withPool(lootPool().setRolls(one()).when(randomChance(0.7f))
-                        .add(item(Items.FILLED_MAP).apply(() -> DEExplorerMaps.castle(structures)))
-                        .add(item(Items.FILLED_MAP).apply(() -> DEExplorerMaps.deepCrypt(structures)))
-                        .add(item(Items.FILLED_MAP).apply(() -> DEExplorerMaps.jungleMonument(structures)))
-                        .add(item(Items.FILLED_MAP).apply(() -> DEExplorerMaps.monsterMaze(structures)))
-                        .add(item(Items.FILLED_MAP).apply(() -> DEExplorerMaps.mushroomHouse(structures)))
+                        .add(item(DEItems.CASTLE_MAP).apply(() -> DEExplorerMaps.castle(structures)))
+                        .add(item(DEItems.DEEP_CRYPT_MAP).apply(() -> DEExplorerMaps.deepCrypt(structures)))
+                        .add(item(DEItems.JUNGLE_MONUMENT_MAP).apply(() -> DEExplorerMaps.jungleMonument(structures)))
+                        .add(item(DEItems.MONSTER_MAZE_MAP).apply(() -> DEExplorerMaps.monsterMaze(structures)))
+                        .add(item(DEItems.MUSHROOM_HOUSE_MAP).apply(() -> DEExplorerMaps.mushroomHouse(structures)))
                 )
         );
 
@@ -610,7 +611,7 @@ public final class DEStructureChestLootProvider extends ExtendedLootSubProvider 
                         .add(item(Items.GOLD_ORE, between(2, 4)).setWeight(2))
                         .add(item(Items.GOLD_NUGGET, between(4, 12)))
                 ).withPool(lootPool().setRolls(one())
-                        .add(item(Items.FILLED_MAP).apply(() -> DEExplorerMaps.desertTemple(structures)))
+                        .add(item(DEItems.DESERT_TEMPLE_MAP).apply(() -> DEExplorerMaps.desertTemple(structures)))
                         .add(empty(2))
                 )
         );

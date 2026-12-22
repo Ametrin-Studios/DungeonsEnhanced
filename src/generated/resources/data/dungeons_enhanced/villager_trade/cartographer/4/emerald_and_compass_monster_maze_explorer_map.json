@@ -10,13 +10,6 @@
       "skip_existing_chunks": false
     },
     {
-      "type": "minecraft:set_name",
-      "name": {
-        "translate": "filled_map.dungeons_enhanced.monster_maze"
-      },
-      "target": "item_name"
-    },
-    {
       "type": "minecraft:filtered",
       "item_filter": {
         "predicates": {
@@ -29,7 +22,7 @@
     }
   ],
   "gives": {
-    "id": "minecraft:filled_map"
+    "id": "dungeons_enhanced:monster_maze_map"
   },
   "max_uses": 12,
   "reputation_discount": 0.2,

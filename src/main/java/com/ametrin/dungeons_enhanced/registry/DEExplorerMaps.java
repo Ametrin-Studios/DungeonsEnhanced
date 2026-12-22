@@ -3,13 +3,11 @@ package com.ametrin.dungeons_enhanced.registry;
 import com.ametrin.dungeons_enhanced.data.DETags;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
 import net.minecraft.world.level.storage.loot.functions.ExplorationMapFunction;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import net.minecraft.world.level.storage.loot.functions.SequenceFunction;
-import net.minecraft.world.level.storage.loot.functions.SetNameFunction;
 
 import java.util.List;
 
@@ -25,7 +23,6 @@ public final class DEExplorerMaps {
                         .setSearchRadius(50)
                         .setSkipKnownStructures(false)
                         .build()),
-                Holder.direct(SetNameFunction.setName(Component.translatable("filled_map.dungeons_enhanced." + DEStructureIDs.CASTLE), SetNameFunction.Target.ITEM_NAME).build()),
                 discardItemIfItsNot(anyValidMap())
         ));
     }
@@ -37,7 +34,6 @@ public final class DEExplorerMaps {
                         .setSearchRadius(50)
                         .setSkipKnownStructures(true)
                         .build()),
-                Holder.direct(SetNameFunction.setName(Component.translatable("filled_map.dungeons_enhanced." + DEStructureIDs.DEEP_CRYPT), SetNameFunction.Target.ITEM_NAME).build()),
                 discardItemIfItsNot(anyValidMap())
         ));
     }
@@ -49,7 +45,6 @@ public final class DEExplorerMaps {
                         .setSearchRadius(50)
                         .setSkipKnownStructures(false)
                         .build()),
-                Holder.direct(SetNameFunction.setName(Component.translatable("filled_map.dungeons_enhanced." + DEStructureIDs.DESERT_TEMPLE), SetNameFunction.Target.ITEM_NAME).build()),
                 discardItemIfItsNot(anyValidMap())
         ));
     }
@@ -61,7 +56,6 @@ public final class DEExplorerMaps {
                         .setSearchRadius(50)
                         .setSkipKnownStructures(false)
                         .build()),
-                Holder.direct(SetNameFunction.setName(Component.translatable("filled_map.dungeons_enhanced." + DEStructureIDs.ELDERS_TEMPLE), SetNameFunction.Target.ITEM_NAME).build()),
                 discardItemIfItsNot(anyValidMap())
         ));
     }
@@ -73,7 +67,6 @@ public final class DEExplorerMaps {
                         .setSearchRadius(50)
                         .setSkipKnownStructures(false)
                         .build()),
-                Holder.direct(SetNameFunction.setName(Component.translatable("filled_map.dungeons_enhanced." + DEStructureIDs.JUNGLE_MONUMENT), SetNameFunction.Target.ITEM_NAME).build()),
                 discardItemIfItsNot(anyValidMap())
         ));
     }
@@ -85,7 +78,6 @@ public final class DEExplorerMaps {
                         .setSearchRadius(50)
                         .setSkipKnownStructures(false)
                         .build()),
-                Holder.direct(SetNameFunction.setName(Component.translatable("filled_map.dungeons_enhanced." + DEStructureIDs.MONSTER_MAZE), SetNameFunction.Target.ITEM_NAME).build()),
                 discardItemIfItsNot(anyValidMap())
         ));
     }
@@ -97,7 +89,6 @@ public final class DEExplorerMaps {
                         .setSearchRadius(50)
                         .setSkipKnownStructures(false)
                         .build()),
-                Holder.direct(SetNameFunction.setName(Component.translatable("filled_map.dungeons_enhanced." + DEStructureIDs.MUSHROOM_HOUSE), SetNameFunction.Target.ITEM_NAME).build()),
                 discardItemIfItsNot(anyValidMap())
         ));
     }

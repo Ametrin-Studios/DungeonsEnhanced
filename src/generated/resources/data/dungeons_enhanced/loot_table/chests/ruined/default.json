@@ -282,13 +282,6 @@
               "skip_existing_chunks": false
             },
             {
-              "type": "minecraft:set_name",
-              "name": {
-                "translate": "filled_map.dungeons_enhanced.castle"
-              },
-              "target": "item_name"
-            },
-            {
               "type": "minecraft:filtered",
               "item_filter": {
                 "predicates": {
@@ -300,7 +293,7 @@
               }
             }
           ],
-          "name": "minecraft:filled_map"
+          "name": "dungeons_enhanced:castle_map"
         },
         {
           "type": "minecraft:item",
@@ -311,13 +304,6 @@
               "destination": "#dungeons_enhanced:on_deep_crypt_explorer_maps"
             },
             {
-              "type": "minecraft:set_name",
-              "name": {
-                "translate": "filled_map.dungeons_enhanced.deep_crypt"
-              },
-              "target": "item_name"
-            },
-            {
               "type": "minecraft:filtered",
               "item_filter": {
                 "predicates": {
@@ -329,7 +315,7 @@
               }
             }
           ],
-          "name": "minecraft:filled_map"
+          "name": "dungeons_enhanced:deep_crypt_map"
         },
         {
           "type": "minecraft:item",
@@ -341,13 +327,6 @@
               "skip_existing_chunks": false
             },
             {
-              "type": "minecraft:set_name",
-              "name": {
-                "translate": "filled_map.dungeons_enhanced.jungle_monument"
-              },
-              "target": "item_name"
-            },
-            {
               "type": "minecraft:filtered",
               "item_filter": {
                 "predicates": {
@@ -359,7 +338,7 @@
               }
             }
           ],
-          "name": "minecraft:filled_map"
+          "name": "dungeons_enhanced:jungle_monument_map"
         },
         {
           "type": "minecraft:item",
@@ -371,13 +350,6 @@
               "skip_existing_chunks": false
             },
             {
-              "type": "minecraft:set_name",
-              "name": {
-                "translate": "filled_map.dungeons_enhanced.monster_maze"
-              },
-              "target": "item_name"
-            },
-            {
               "type": "minecraft:filtered",
               "item_filter": {
                 "predicates": {
@@ -389,7 +361,7 @@
               }
             }
           ],
-          "name": "minecraft:filled_map"
+          "name": "dungeons_enhanced:monster_maze_map"
         },
         {
           "type": "minecraft:item",
@@ -401,13 +373,6 @@
               "skip_existing_chunks": false
             },
             {
-              "type": "minecraft:set_name",
-              "name": {
-                "translate": "filled_map.dungeons_enhanced.mushroom_house"
-              },
-              "target": "item_name"
-            },
-            {
               "type": "minecraft:filtered",
               "item_filter": {
                 "predicates": {
@@ -419,7 +384,7 @@
               }
             }
           ],
-          "name": "minecraft:filled_map"
+          "name": "dungeons_enhanced:mushroom_house_map"
         }
       ],
       "rolls": 1

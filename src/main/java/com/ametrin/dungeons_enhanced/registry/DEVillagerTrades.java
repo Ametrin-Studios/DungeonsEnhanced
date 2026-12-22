@@ -22,7 +22,7 @@ public interface DEVillagerTrades {
         context.register(ELDERS_EXPLORER_MAP_TRADE, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 13),
                 new TradeCost(Items.COMPASS, 1),
-                new ItemStackTemplate(Items.FILLED_MAP),
+                new ItemStackTemplate(DEItems.ELDERS_TEMPLE_MAP.get()),
                 12,
                 10,
                 0.2F
@@ -31,7 +31,7 @@ public interface DEVillagerTrades {
         context.register(CASTLE_EXPLORER_MAP_TRADE, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 13),
                 new TradeCost(Items.COMPASS, 1),
-                new ItemStackTemplate(Items.FILLED_MAP),
+                new ItemStackTemplate(DEItems.CASTLE_MAP.get()),
                 12,
                 10,
                 0.2F
@@ -40,7 +40,7 @@ public interface DEVillagerTrades {
         context.register(MONSTER_MAZE_EXPLORER_MAP_TRADE, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 15),
                 new TradeCost(Items.COMPASS, 1),
-                new ItemStackTemplate(Items.FILLED_MAP),
+                new ItemStackTemplate(DEItems.MONSTER_MAZE_MAP.get()),
                 12,
                 10,
                 0.2F
@@ -49,7 +49,7 @@ public interface DEVillagerTrades {
         context.register(DESERT_EXPLORER_MAP_TRADE, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 14),
                 new TradeCost(Items.COMPASS, 1),
-                new ItemStackTemplate(Items.FILLED_MAP),
+                new ItemStackTemplate(DEItems.DESERT_TEMPLE_MAP.get()),
                 12,
                 10,
                 0.2F
