@@ -43,12 +43,7 @@
   "processors": {
     "processors": [
       {
-        "fill": {
-          "Name": "minecraft:water",
-          "Properties": {
-            "level": "0"
-          }
-        },
+        "fill": "minecraft:water",
         "processor_type": "ametrin_structures:remove_foam"
       },
       {
@@ -66,8 +61,11 @@
       "spawns": [
         {
           "type": "minecraft:guardian",
-          "maxCount": 4,
-          "minCount": 2,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 4,
+            "min_inclusive": 2
+          },
           "weight": 1
         }
       ]

@@ -2,9 +2,7 @@
   "processors": [
     {
       "chance": 0.02,
-      "change_to": {
-        "Name": "minecraft:cobweb"
-      },
+      "change_to": "minecraft:cobweb",
       "condition": "minecraft:air",
       "processor_type": "ametrin_structures:replace_block"
     }

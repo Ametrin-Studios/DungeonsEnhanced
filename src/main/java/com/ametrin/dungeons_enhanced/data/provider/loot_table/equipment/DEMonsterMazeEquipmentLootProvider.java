@@ -1,34 +1,34 @@
 package com.ametrin.dungeons_enhanced.data.provider.loot_table.equipment;
 
 import com.ametrin.dungeons_enhanced.registry.DELootTables;
-import net.minecraft.core.HolderLookup;
+import com.ametrinstudios.ametrin.data.provider.loot_table.ExtendedLootSubProvider;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.loot.LootTableSubProvider;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
-import net.minecraft.world.item.equipment.trim.ArmorTrim;
-import net.minecraft.world.item.equipment.trim.TrimMaterials;
-import net.minecraft.world.item.equipment.trim.TrimPatterns;
+import net.minecraft.world.item.equipment.trim.*;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.functions.SetEnchantmentsFunction;
 
-import java.util.function.BiConsumer;
-
 import static com.ametrinstudios.ametrin.data.LootTableProviderHelper.*;
 import static net.minecraft.world.level.storage.loot.functions.SetComponentsFunction.setComponent;
 import static net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition.randomChance;
-import static net.minecraft.world.level.storage.loot.providers.number.ConstantValue.exactly;
+import static net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.exactly;
 
-public record DEMonsterMazeEquipmentLootProvider(HolderLookup.Provider registries) implements LootTableSubProvider {
+public final class DEMonsterMazeEquipmentLootProvider extends ExtendedLootSubProvider {
+    private final HolderGetter<TrimPattern> trimPatterns;
+    private final HolderGetter<TrimMaterial> trimMaterials;
+
+    public DEMonsterMazeEquipmentLootProvider(Context output) {
+        super(output);
+        trimPatterns = output.lookup(Registries.TRIM_PATTERN);
+        trimMaterials = output.lookup(Registries.TRIM_MATERIAL);
+    }
+
     @Override
-    public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
-        var trimPatterns = registries.lookupOrThrow(Registries.TRIM_PATTERN);
-        var trimMaterials = registries.lookupOrThrow(Registries.TRIM_MATERIAL);
-        var enchantments = registries.lookupOrThrow(Registries.ENCHANTMENT);
-
+    public void run() {
         output.accept(DELootTables.MonsterMaze.EQUIPMENT_ZOMBIE, LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(one())
                         .add(item(Items.STONE_SWORD).setWeight(1))

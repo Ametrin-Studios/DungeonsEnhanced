@@ -2,9 +2,7 @@
   "processors": [
     {
       "chance": 0.1,
-      "change_to": {
-        "Name": "minecraft:cracked_stone_bricks"
-      },
+      "change_to": "minecraft:cracked_stone_bricks",
       "condition": "minecraft:stone_bricks",
       "processor_type": "ametrin_structures:replace_block"
     },
@@ -19,45 +17,21 @@
       "processors": [
         {
           "chance": 0.1,
-          "change_to": {
-            "Name": "block_variants:cracked_stone_brick_stairs",
-            "Properties": {
-              "facing": "north",
-              "half": "bottom",
-              "shape": "straight",
-              "waterlogged": "false"
-            }
-          },
+          "change_to": "block_variants:cracked_stone_brick_stairs",
           "condition": "minecraft:stone_brick_stairs",
           "preserve_state": true,
           "processor_type": "ametrin_structures:replace_block"
         },
         {
           "chance": 0.1,
-          "change_to": {
-            "Name": "block_variants:cracked_stone_brick_slab",
-            "Properties": {
-              "type": "bottom",
-              "waterlogged": "false"
-            }
-          },
+          "change_to": "block_variants:cracked_stone_brick_slab",
           "condition": "minecraft:stone_brick_slab",
           "preserve_state": true,
           "processor_type": "ametrin_structures:replace_block"
         },
         {
           "chance": 0.1,
-          "change_to": {
-            "Name": "block_variants:cracked_stone_brick_wall",
-            "Properties": {
-              "east": "none",
-              "north": "none",
-              "south": "none",
-              "up": "true",
-              "waterlogged": "false",
-              "west": "none"
-            }
-          },
+          "change_to": "block_variants:cracked_stone_brick_wall",
           "condition": "minecraft:stone_brick_wall",
           "preserve_state": true,
           "processor_type": "ametrin_structures:replace_block"
@@ -66,54 +40,28 @@
     },
     {
       "chance": 0.3,
-      "change_to": {
-        "Name": "minecraft:mossy_stone_bricks"
-      },
+      "change_to": "minecraft:mossy_stone_bricks",
       "condition": "minecraft:stone_bricks",
       "preserve_state": true,
       "processor_type": "ametrin_structures:replace_block"
     },
     {
       "chance": 0.3,
-      "change_to": {
-        "Name": "minecraft:mossy_stone_brick_stairs",
-        "Properties": {
-          "facing": "north",
-          "half": "bottom",
-          "shape": "straight",
-          "waterlogged": "false"
-        }
-      },
+      "change_to": "minecraft:mossy_stone_brick_stairs",
       "condition": "minecraft:stone_brick_stairs",
       "preserve_state": true,
       "processor_type": "ametrin_structures:replace_block"
     },
     {
       "chance": 0.3,
-      "change_to": {
-        "Name": "minecraft:mossy_stone_brick_slab",
-        "Properties": {
-          "type": "bottom",
-          "waterlogged": "false"
-        }
-      },
+      "change_to": "minecraft:mossy_stone_brick_slab",
       "condition": "minecraft:stone_brick_slab",
       "preserve_state": true,
       "processor_type": "ametrin_structures:replace_block"
     },
     {
       "chance": 0.3,
-      "change_to": {
-        "Name": "minecraft:mossy_stone_brick_wall",
-        "Properties": {
-          "east": "none",
-          "north": "none",
-          "south": "none",
-          "up": "true",
-          "waterlogged": "false",
-          "west": "none"
-        }
-      },
+      "change_to": "minecraft:mossy_stone_brick_wall",
       "condition": "minecraft:stone_brick_wall",
       "preserve_state": true,
       "processor_type": "ametrin_structures:replace_block"

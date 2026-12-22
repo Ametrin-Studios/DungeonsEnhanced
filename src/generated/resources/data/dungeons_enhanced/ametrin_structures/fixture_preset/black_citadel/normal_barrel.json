@@ -2,24 +2,12 @@
   "fixtures": [
     {
       "type": "ametrin_structures:loot_container",
-      "block": {
-        "Name": "minecraft:barrel",
-        "Properties": {
-          "facing": "north",
-          "open": "false"
-        }
-      },
+      "block": "minecraft:barrel",
       "loot_table": "dungeons_enhanced:chests/black_citadel/normal"
     },
     {
       "type": "ametrin_structures:loot_container",
-      "block": {
-        "Name": "minecraft:barrel",
-        "Properties": {
-          "facing": "north",
-          "open": "false"
-        }
-      },
+      "block": "minecraft:barrel",
       "loot_table": "dungeons_enhanced:chests/black_citadel/normal_alt"
     }
   ]

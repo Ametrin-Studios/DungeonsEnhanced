@@ -1,25 +1,26 @@
 package com.ametrin.dungeons_enhanced.data.provider.loot_table.chest;
 
 import com.ametrin.dungeons_enhanced.registry.DELootTables;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.loot.LootTableSubProvider;
-import net.minecraft.resources.ResourceKey;
+import com.ametrinstudios.ametrin.data.provider.loot_table.ExtendedLootSubProvider;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potions;
-import net.minecraft.world.level.storage.loot.LootTable;
-
-import java.util.function.BiConsumer;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
 
 import static com.ametrinstudios.ametrin.data.LootTableProviderHelper.*;
 import static net.minecraft.world.level.storage.loot.LootPool.lootPool;
 import static net.minecraft.world.level.storage.loot.LootTable.lootTable;
 import static net.minecraft.world.level.storage.loot.entries.LootItem.lootTableItem;
-import static net.minecraft.world.level.storage.loot.providers.number.UniformGenerator.between;
+import static net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.between;
 
 
-public record DECastleChestLootProvider(HolderLookup.Provider registries) implements LootTableSubProvider {
+public final class DECastleChestLootProvider extends ExtendedLootSubProvider {
+    public DECastleChestLootProvider(Context output) {
+        super(output);
+    }
+
     @Override
-    public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+    public void run() {
         output.accept(DELootTables.Castle.ARMORY, lootTable()
                 .withPool(lootPool().setRolls(between(2, 3))
                         .add(lootTableItem(Items.DIAMOND).setWeight(2))
@@ -51,7 +52,7 @@ public record DECastleChestLootProvider(HolderLookup.Provider registries) implem
                 .withPool(lootPool().setRolls(between(8, 14))
                         .add(lootTableItem(Items.BOOK).setWeight(2))
                         .add(lootTableItem(Items.WRITABLE_BOOK).setWeight(2))
-                        .add(lootTableItem(Items.WHITE_WOOL).setWeight(3))
+                        .add(lootTableItem(Items.WOOL.pick(DyeColor.WHITE)).setWeight(3))
                         .add(lootTableItem(Items.STRING).setWeight(3))
                         .add(lootTableItem(Items.COBWEB).setWeight(3))
                         .add(lootTableItem(Items.NAME_TAG).setWeight(3))
@@ -77,8 +78,8 @@ public record DECastleChestLootProvider(HolderLookup.Provider registries) implem
                         .add(lootTableItem(Items.BONE).setWeight(14))
                         .add(lootTableItem(Items.ROTTEN_FLESH).setWeight(9))
                         .add(lootTableItem(Items.REDSTONE).setWeight(3))
-                        .add(lootTableItem(Items.RED_WOOL))
-                        .add(lootTableItem(Items.RED_CARPET).setWeight(2))
+                        .add(lootTableItem(Items.WOOL.pick(DyeColor.RED)))
+                        .add(lootTableItem(Items.CARPET.pick(DyeColor.RED)).setWeight(2))
                         .add(lootTableItem(Items.IRON_NUGGET).setWeight(20))
                         .add(lootTableItem(Items.STONE_HOE).setWeight(3))
                         .add(lootTableItem(Items.STONE_SWORD))
@@ -146,7 +147,7 @@ public record DECastleChestLootProvider(HolderLookup.Provider registries) implem
                         .add(lootTableItem(Items.EXPERIENCE_BOTTLE).setWeight(2))
                         .add(lootTableItem(Items.SAND).setWeight(5)))
                 .withPool(lootPool().setRolls(between(1, 3))
-                        .add(enchantedItem(Items.BOOK, one(), registries, between(20, 25)))));
+                        .add(enchantedItem(Items.BOOK, one(), enchantments, between(20, 25)))));
 
         output.accept(DELootTables.Castle.PRISON, lootTable()
                 .withPool(lootPool().setRolls(between(10, 16))
@@ -165,8 +166,8 @@ public record DECastleChestLootProvider(HolderLookup.Provider registries) implem
 
         output.accept(DELootTables.Castle.QUARTERS, lootTable()
                 .withPool(lootPool().setRolls(between(7, 15))
-                        .add(lootTableItem(Items.WHITE_WOOL).setWeight(4))
-                        .add(lootTableItem(Items.WHITE_CARPET).setWeight(5))
+                        .add(lootTableItem(Items.WOOL.pick(DyeColor.WHITE)).setWeight(4))
+                        .add(lootTableItem(Items.CARPET.pick(DyeColor.WHITE)).setWeight(5))
                         .add(lootTableItem(Items.PAPER).setWeight(4))
                         .add(lootTableItem(Items.STRING).setWeight(5))
                         .add(lootTableItem(Items.EMERALD).setWeight(3))
@@ -199,13 +200,13 @@ public record DECastleChestLootProvider(HolderLookup.Provider registries) implem
                         .add(lootTableItem(Items.IRON_INGOT).setWeight(20))
                         .add(item(Items.IRON_NUGGET, between(2, 5)).setWeight(15))
                 )
-                .withPool(lootPool().setRolls(between(1, 2)).setBonusRolls(between(0, 1))
-                        .add(enchantedItem(Items.DIAMOND_SWORD, one(), registries).setWeight(4))
-                        .add(enchantedItem(Items.DIAMOND_AXE, one(), registries).setWeight(4))
-                        .add(enchantedItem(Items.DIAMOND_HELMET, one(), registries).setWeight(4))
-                        .add(enchantedItem(Items.DIAMOND_CHESTPLATE, one(), registries).setWeight(3))
-                        .add(enchantedItem(Items.DIAMOND_LEGGINGS, one(), registries).setWeight(3))
-                        .add(enchantedItem(Items.DIAMOND_BOOTS, one(), registries).setWeight(4))
+                .withPool(lootPool().setRolls(between(1, 2)).setBonusRolls(ContextFloatProviders.between(0, 1))
+                        .add(enchantedItem(Items.DIAMOND_SWORD, one(), enchantments).setWeight(4))
+                        .add(enchantedItem(Items.DIAMOND_AXE, one(), enchantments).setWeight(4))
+                        .add(enchantedItem(Items.DIAMOND_HELMET, one(), enchantments).setWeight(4))
+                        .add(enchantedItem(Items.DIAMOND_CHESTPLATE, one(), enchantments).setWeight(3))
+                        .add(enchantedItem(Items.DIAMOND_LEGGINGS, one(), enchantments).setWeight(3))
+                        .add(enchantedItem(Items.DIAMOND_BOOTS, one(), enchantments).setWeight(4))
                         .add(lootTableItem(Items.TOTEM_OF_UNDYING).setWeight(3))
                 )
         );

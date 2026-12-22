@@ -32,12 +32,7 @@
   "processors": {
     "processors": [
       {
-        "fill": {
-          "Name": "minecraft:water",
-          "Properties": {
-            "level": "0"
-          }
-        },
+        "fill": "minecraft:water",
         "processor_type": "ametrin_structures:remove_foam"
       }
     ]

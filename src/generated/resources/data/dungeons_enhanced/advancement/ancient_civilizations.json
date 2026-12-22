@@ -3,17 +3,15 @@
   "criteria": {
     "entered_jungle_monument": {
       "conditions": {
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "location": {
-                "structures": "dungeons_enhanced:jungle_monument"
-              }
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "dungeons_enhanced:jungle_monument"
             }
           }
-        ]
+        }
       },
       "trigger": "minecraft:location"
     }

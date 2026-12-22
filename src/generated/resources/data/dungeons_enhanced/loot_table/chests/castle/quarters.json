@@ -2,7 +2,6 @@
   "type": "minecraft:chest",
   "pools": [
     {
-      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:item",
@@ -41,12 +40,11 @@
       ],
       "rolls": {
         "type": "minecraft:uniform",
-        "max": 15.0,
-        "min": 7.0
+        "max": 15,
+        "min": 7
       }
     },
     {
-      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:empty",
@@ -57,7 +55,7 @@
           "name": "minecraft:field_masoned_banner_pattern"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "dungeons_enhanced:chests/castle/quarters"

@@ -2,49 +2,47 @@
   "criteria": {
     "entered_dungeon_enhanced_structure": {
       "conditions": {
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "location": {
-                "structures": [
-                  "dungeons_enhanced:black_citadel",
-                  "dungeons_enhanced:castle/blue",
-                  "dungeons_enhanced:castle/red",
-                  "dungeons_enhanced:catacombs",
-                  "dungeons_enhanced:deep_crypt",
-                  "dungeons_enhanced:desert_temple",
-                  "dungeons_enhanced:desert_tomb",
-                  "dungeons_enhanced:druid_circle",
-                  "dungeons_enhanced:dungeon_variant/deepslate",
-                  "dungeons_enhanced:dungeon_variant/stone",
-                  "dungeons_enhanced:elders_temple",
-                  "dungeons_enhanced:fishing_ship",
-                  "dungeons_enhanced:flying_dutchman",
-                  "dungeons_enhanced:ice_pit",
-                  "dungeons_enhanced:jungle_monument",
-                  "dungeons_enhanced:monster_maze/dark",
-                  "dungeons_enhanced:monster_maze/pale",
-                  "dungeons_enhanced:mushroom_house",
-                  "dungeons_enhanced:pillager_camp",
-                  "dungeons_enhanced:pirate_ship",
-                  "dungeons_enhanced:ruined_building/barn",
-                  "dungeons_enhanced:ruined_building/hay_storage",
-                  "dungeons_enhanced:ruined_building/house",
-                  "dungeons_enhanced:ruined_building/miners_house",
-                  "dungeons_enhanced:stables",
-                  "dungeons_enhanced:sunken_shrine",
-                  "dungeons_enhanced:tall_witch_hut",
-                  "dungeons_enhanced:tower_of_the_undead",
-                  "dungeons_enhanced:tree_house",
-                  "dungeons_enhanced:watch_tower",
-                  "dungeons_enhanced:witch_tower"
-                ]
-              }
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": [
+                "dungeons_enhanced:black_citadel",
+                "dungeons_enhanced:castle/blue",
+                "dungeons_enhanced:castle/red",
+                "dungeons_enhanced:catacombs",
+                "dungeons_enhanced:deep_crypt",
+                "dungeons_enhanced:desert_temple",
+                "dungeons_enhanced:desert_tomb",
+                "dungeons_enhanced:druid_circle",
+                "dungeons_enhanced:dungeon_variant/deepslate",
+                "dungeons_enhanced:dungeon_variant/stone",
+                "dungeons_enhanced:elders_temple",
+                "dungeons_enhanced:fishing_ship",
+                "dungeons_enhanced:flying_dutchman",
+                "dungeons_enhanced:ice_pit",
+                "dungeons_enhanced:jungle_monument",
+                "dungeons_enhanced:monster_maze/dark",
+                "dungeons_enhanced:monster_maze/pale",
+                "dungeons_enhanced:mushroom_house",
+                "dungeons_enhanced:pillager_camp",
+                "dungeons_enhanced:pirate_ship",
+                "dungeons_enhanced:ruined_building/barn",
+                "dungeons_enhanced:ruined_building/hay_storage",
+                "dungeons_enhanced:ruined_building/house",
+                "dungeons_enhanced:ruined_building/miners_house",
+                "dungeons_enhanced:stables",
+                "dungeons_enhanced:sunken_shrine",
+                "dungeons_enhanced:tall_witch_hut",
+                "dungeons_enhanced:tower_of_the_undead",
+                "dungeons_enhanced:tree_house",
+                "dungeons_enhanced:watch_tower",
+                "dungeons_enhanced:witch_tower"
+              ]
             }
           }
-        ]
+        }
       },
       "trigger": "minecraft:location"
     }

@@ -6,7 +6,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.random.WeightedList;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.block.entity.trialspawner.TrialSpawnerConfig;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 import net.minecraft.world.level.storage.loot.LootTable;
@@ -15,9 +15,9 @@ public final class DETrialSpawnerConfigs {
     public static void bootstrap(BootstrapContext<TrialSpawnerConfig> context) {
         context.register(key("dungeon_variant/copper_shrine"), TrialSpawnerConfig.builder()
                 .spawnPotentialsDefinition(WeightedList.of(
-                        SpawnDataBuilder.of(EntityType.BREEZE).build(1),
-                        SpawnDataBuilder.of(EntityType.BOGGED).build(2),
-                        SpawnDataBuilder.of(EntityType.CAVE_SPIDER).build(1)
+                        SpawnDataBuilder.of(EntityTypes.BREEZE).build(1),
+                        SpawnDataBuilder.of(EntityTypes.BOGGED).build(2),
+                        SpawnDataBuilder.of(EntityTypes.CAVE_SPIDER).build(1)
                 ))
                 .spawnRange(6)
                 .simultaneousMobs(3)
@@ -32,7 +32,7 @@ public final class DETrialSpawnerConfigs {
 
         context.register(key("tower_of_the_undead/zombie/normal"), TrialSpawnerConfig.builder()
                 .spawnPotentialsDefinition(WeightedList.of(
-                        SpawnDataBuilder.of(EntityType.ZOMBIE).equipment(DELootTables.Castle.EQUIPMENT_ZOMBIE).build()
+                        SpawnDataBuilder.of(EntityTypes.ZOMBIE).equipment(DELootTables.Castle.EQUIPMENT_ZOMBIE).build()
                 ))
                 .spawnRange(4)
                 .simultaneousMobs(3)
@@ -47,8 +47,8 @@ public final class DETrialSpawnerConfigs {
 
         context.register(key("tower_of_the_undead/mixed/normal"), TrialSpawnerConfig.builder()
                 .spawnPotentialsDefinition(WeightedList.of(
-                        SpawnDataBuilder.of(EntityType.ZOMBIE).equipment(DELootTables.Castle.EQUIPMENT_ZOMBIE).build(1),
-                        SpawnDataBuilder.of(EntityType.SKELETON).equipment(DELootTables.Castle.EQUIPMENT_SKELETON).build(1)
+                        SpawnDataBuilder.of(EntityTypes.ZOMBIE).equipment(DELootTables.Castle.EQUIPMENT_ZOMBIE).build(1),
+                        SpawnDataBuilder.of(EntityTypes.SKELETON).equipment(DELootTables.Castle.EQUIPMENT_SKELETON).build(1)
                 ))
                 .spawnRange(4)
                 .simultaneousMobs(3)
@@ -63,7 +63,7 @@ public final class DETrialSpawnerConfigs {
 
         context.register(key("tower_of_the_undead/zombie/ominous"), TrialSpawnerConfig.builder()
                 .spawnPotentialsDefinition(WeightedList.of(
-                        SpawnDataBuilder.of(EntityType.ZOMBIE).equipment(DELootTables.Castle.EQUIPMENT_ZOMBIE_GUARD).build()
+                        SpawnDataBuilder.of(EntityTypes.ZOMBIE).equipment(DELootTables.Castle.EQUIPMENT_ZOMBIE_GUARD).build()
                 ))
                 .spawnRange(4)
                 .simultaneousMobs(3)

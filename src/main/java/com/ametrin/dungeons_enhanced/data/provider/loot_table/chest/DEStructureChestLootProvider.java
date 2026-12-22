@@ -2,58 +2,59 @@ package com.ametrin.dungeons_enhanced.data.provider.loot_table.chest;
 
 import com.ametrin.dungeons_enhanced.registry.DEExplorerMaps;
 import com.ametrin.dungeons_enhanced.registry.DELootTables;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.data.loot.LootTableSubProvider;
-import net.minecraft.resources.ResourceKey;
+import com.ametrinstudios.ametrin.data.provider.loot_table.ExtendedLootSubProvider;
 import net.minecraft.tags.InstrumentTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potions;
-import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.EntryGroup;
 import net.minecraft.world.level.storage.loot.functions.SetInstrumentFunction;
 import net.minecraft.world.level.storage.loot.functions.SetOminousBottleAmplifierFunction;
 import net.minecraft.world.level.storage.loot.functions.SetPotionFunction;
-
-import java.util.function.BiConsumer;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
 
 import static com.ametrinstudios.ametrin.data.LootTableProviderHelper.*;
 import static net.minecraft.world.level.storage.loot.LootPool.lootPool;
 import static net.minecraft.world.level.storage.loot.LootTable.lootTable;
 import static net.minecraft.world.level.storage.loot.entries.LootItem.lootTableItem;
+import static net.minecraft.world.level.storage.loot.entries.TagEntry.expandTag;
 import static net.minecraft.world.level.storage.loot.functions.EnchantWithLevelsFunction.enchantWithLevels;
 import static net.minecraft.world.level.storage.loot.functions.SetItemCountFunction.setCount;
 import static net.minecraft.world.level.storage.loot.functions.SetItemDamageFunction.setDamage;
 import static net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition.randomChance;
-import static net.minecraft.world.level.storage.loot.providers.number.ConstantValue.exactly;
-import static net.minecraft.world.level.storage.loot.providers.number.UniformGenerator.between;
+import static net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.between;
+import static net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.exactly;
 
-public record DEStructureChestLootProvider(HolderLookup.Provider registries) implements LootTableSubProvider {
-    @Override
-    public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
-        deepCrypt(output);
-        desertTemple(output);
-        desertTomb(output);
-        dungeonVariant(output);
-        eldersTemple(output);
-        fishingShip(output);
-        flyingDutchman(output);
-        catacombs(output);
-        mushroomHouse(output);
-        pillagerCamp(output);
-        pirateShip(output);
-        ruined(output);
-        stables(output);
-        sunkenShrine(output);
-        towerOfTheUndead(output);
-        treeHouse(output);
-        watchTower(output);
-        witchTower(output);
-        fuel(output);
+public final class DEStructureChestLootProvider extends ExtendedLootSubProvider {
+    public DEStructureChestLootProvider(Context output) {
+        super(output);
     }
 
-    private void deepCrypt(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+    @Override
+    public void run() {
+        deepCrypt();
+        desertTemple();
+        desertTomb();
+        dungeonVariant();
+        eldersTemple();
+        fishingShip();
+        flyingDutchman();
+        catacombs();
+        mushroomHouse();
+        pillagerCamp();
+        pirateShip();
+        ruined();
+        stables();
+        sunkenShrine();
+        towerOfTheUndead();
+        treeHouse();
+        watchTower();
+        witchTower();
+        fuel();
+    }
+
+    private void deepCrypt() {
         output.accept(DELootTables.DeepCrypt.HALL, lootTable()
                 .withPool(lootPool().setRolls(between(8, 13))
                         .add(item(Items.DIAMOND).setWeight(2))
@@ -65,7 +66,7 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
                         .add(item(Items.BOOK, between(1, 3)).setWeight(4))
                         .add(item(Items.WRITABLE_BOOK).setWeight(2))
                         .add(item(Items.CANDLE, between(1, 2)).setWeight(2))
-                        .add(item(Items.WHITE_CANDLE).setWeight(2))
+                        .add(item(Items.DYED_CANDLE.pick(DyeColor.WHITE)).setWeight(2))
                         .add(item(Items.ROTTEN_FLESH, between(1, 3)).setWeight(3))
                         .add(item(Items.GLOW_BERRIES, between(1, 3)).setWeight(4))
                         .add(item(Items.IRON_CHAIN, between(1, 3)).setWeight(5))
@@ -74,7 +75,7 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
                         .add(item(Items.IRON_INGOT, between(1, 2)).setWeight(2))
                         .add(item(Items.MAP, between(1, 2)).setWeight(2))
                         .add(item(Items.PAPER, between(1, 3)).setWeight(4))
-                        .add(enchantedItem(Items.BOOK, between(1, 2), registries).setWeight(2))
+                        .add(enchantedItem(Items.BOOK, between(1, 2), enchantments).setWeight(2))
                         .add(item(Items.GOLDEN_APPLE, between(1, 2)))
                         .add(item(Items.WITHER_ROSE))
                         .add(item(Items.CHAINMAIL_BOOTS).setWeight(2))
@@ -97,7 +98,7 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
         );
     }
 
-    private void desertTemple(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+    private void desertTemple() {
         output.accept(DELootTables.DesertTemple.COFFIN, lootTable()
                 .withPool(lootPool().setRolls(between(10, 14))
                         .add(item(Items.COBWEB).setWeight(3))
@@ -107,7 +108,7 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
                         .add(item(Items.ROTTEN_FLESH).setWeight(2))
                         .add(item(Items.EMERALD))
                         .add(item(Items.DIAMOND))
-                        .add(item(Items.PURPLE_CARPET))
+                        .add(item(Items.CARPET.pick(DyeColor.PURPLE)))
                         .add(item(Items.BONE).setWeight(3))
                 )
                 .withPool(lootPool().setRolls(one())
@@ -121,7 +122,7 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
         );
 
         output.accept(DELootTables.DesertTemple.FLOOR, lootTable()
-                .withPool(lootPool().setRolls(between(6, 9)).setBonusRolls(between(1, 2))
+                .withPool(lootPool().setRolls(between(6, 9)).setBonusRolls(ContextFloatProviders.between(1, 2))
                         .add(item(Items.SAND, between(1, 3)).setWeight(10))
                         .add(item(Items.ROTTEN_FLESH, between(1, 3)).setWeight(6))
                         .add(item(Items.BONE, between(1, 3)).setWeight(7))
@@ -147,13 +148,13 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
         );
 
         output.accept(DELootTables.DesertTemple.TREASURE, lootTable()
-                .withPool(lootPool().setRolls(between(15, 17)).setBonusRolls(between(0, 4))
+                .withPool(lootPool().setRolls(between(15, 17)).setBonusRolls(ContextFloatProviders.between(0, 4))
                         .add(item(Items.EMERALD).setWeight(3))
                         .add(item(Items.DIAMOND).setWeight(2))
                         .add(item(Items.SAND).setWeight(6))
                         .add(item(Items.BONE).setWeight(5))
                         .add(item(Items.ROTTEN_FLESH).setWeight(7))
-                        .add(enchantedItem(Items.BOOK, one(), registries, between(6, 18)))
+                        .add(enchantedItem(Items.BOOK, one(), enchantments, between(6, 18)))
                         .add(item(Items.GOLD_INGOT).setWeight(4))
                         .add(item(Items.STICK).setWeight(5))
                         .add(item(Items.GOLDEN_APPLE).setWeight(2))
@@ -172,7 +173,7 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
         );
     }
 
-    private void desertTomb(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+    private void desertTomb() {
         output.accept(DELootTables.DesertTomb.CORRIDOR, lootTable()
                 .withPool(lootPool().setRolls(between(3, 5))
                         .add(item(Items.GOLD_NUGGET, between(4, 7)).setWeight(5))
@@ -191,14 +192,14 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
                         .add(item(Items.SAND, between(2, 5)).setWeight(5))
                 )
                 .withPool(lootPool().setRolls(one()).when(randomChance(0.7f))
-                        .add(enchantedItem(Items.BOOK, one(), registries, between(10, 25)))
-                        .add(enchantedItem(Items.GOLDEN_SWORD, one(), registries, between(15, 30)))
-                        .add(enchantedItem(Items.GOLDEN_PICKAXE, one(), registries, between(15, 30)))
-                        .add(enchantedItem(Items.GOLDEN_AXE, one(), registries, between(15, 30)))
-                        .add(enchantedItem(Items.GOLDEN_HELMET, one(), registries, between(15, 30)))
-                        .add(enchantedItem(Items.GOLDEN_CHESTPLATE, one(), registries, between(15, 30)))
-                        .add(enchantedItem(Items.GOLDEN_LEGGINGS, one(), registries, between(15, 30)))
-                        .add(enchantedItem(Items.GOLDEN_BOOTS, one(), registries, between(15, 30)))
+                        .add(enchantedItem(Items.BOOK, one(), enchantments, between(10, 25)))
+                        .add(enchantedItem(Items.GOLDEN_SWORD, one(), enchantments, between(15, 30)))
+                        .add(enchantedItem(Items.GOLDEN_PICKAXE, one(), enchantments, between(15, 30)))
+                        .add(enchantedItem(Items.GOLDEN_AXE, one(), enchantments, between(15, 30)))
+                        .add(enchantedItem(Items.GOLDEN_HELMET, one(), enchantments, between(15, 30)))
+                        .add(enchantedItem(Items.GOLDEN_CHESTPLATE, one(), enchantments, between(15, 30)))
+                        .add(enchantedItem(Items.GOLDEN_LEGGINGS, one(), enchantments, between(15, 30)))
+                        .add(enchantedItem(Items.GOLDEN_BOOTS, one(), enchantments, between(15, 30)))
                 ));
 
         output.accept(DELootTables.DesertTomb.SARCOPHAGUS, lootTable()
@@ -215,13 +216,13 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
                         .add(item(Items.GOLDEN_APPLE).setWeight(3))
                 )
                 .withPool(lootPool().setRolls(one())
-                        .add(enchantedItem(Items.BOOK, one(), registries, between(15, 25)))
-                        .add(enchantedItem(Items.GOLDEN_SWORD, one(), registries, between(20, 30)))
-                        .add(enchantedItem(Items.GOLDEN_AXE, one(), registries, between(20, 30)))
-                        .add(enchantedItem(Items.GOLDEN_HELMET, one(), registries, between(20, 30)))
-                        .add(enchantedItem(Items.GOLDEN_CHESTPLATE, one(), registries, between(20, 30)))
-                        .add(enchantedItem(Items.GOLDEN_LEGGINGS, one(), registries, between(20, 30)))
-                        .add(enchantedItem(Items.GOLDEN_BOOTS, one(), registries, between(20, 30)))
+                        .add(enchantedItem(Items.BOOK, one(), enchantments, between(15, 25)))
+                        .add(enchantedItem(Items.GOLDEN_SWORD, one(), enchantments, between(20, 30)))
+                        .add(enchantedItem(Items.GOLDEN_AXE, one(), enchantments, between(20, 30)))
+                        .add(enchantedItem(Items.GOLDEN_HELMET, one(), enchantments, between(20, 30)))
+                        .add(enchantedItem(Items.GOLDEN_CHESTPLATE, one(), enchantments, between(20, 30)))
+                        .add(enchantedItem(Items.GOLDEN_LEGGINGS, one(), enchantments, between(20, 30)))
+                        .add(enchantedItem(Items.GOLDEN_BOOTS, one(), enchantments, between(20, 30)))
                 )
                 .withPool(lootPool().setRolls(one())
                         .add(empty(9))
@@ -234,7 +235,7 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
         );
     }
 
-    private void dungeonVariant(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+    private void dungeonVariant() {
         output.accept(DELootTables.DungeonVariant.BREWING_STAND, lootTable()
                 .withPool(lootPool().setRolls(between(0, 3))
                         .add(potion(Potions.OOZING, one()))
@@ -255,14 +256,14 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
         output.accept(DELootTables.DungeonVariant.COPPER_SHRINE, lootTable()
                 .withPool(lootPool().setRolls(between(4, 8))
                         .add(item(Items.COPPER_INGOT, between(3, 5)).setWeight(2))
-                        .add(item(Items.COPPER_BLOCK))
-                        .add(item(Items.WEATHERED_COPPER))
+                        .add(item(Items.COPPER_BLOCK.weathering().unaffected()))
+                        .add(item(Items.COPPER_BLOCK.weathering().weathered()))
                         .add(item(Items.HONEYCOMB).setWeight(2))
-                        .add(item(Items.COPPER_CHAIN.waxedWeathered()))
+                        .add(item(Items.COPPER_CHAIN.waxed().weathered()))
                         .add(item(Items.REDSTONE, between(1, 3)).setWeight(2))
-                        .add(item(Items.RED_CANDLE))
+                        .add(item(Items.DYED_CANDLE.pick(DyeColor.RED)))
                         .add(item(Items.CANDLE))
-                        .add(item(Items.ORANGE_CANDLE))
+                        .add(item(Items.DYED_CANDLE.pick(DyeColor.ORANGE)))
                         .add(item(Items.PUMPKIN_SEEDS))
                         .add(suspiciousStew(between(1, 2)).setWeight(2))
                 )
@@ -276,7 +277,7 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
         );
     }
 
-    private void eldersTemple(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+    private void eldersTemple() {
         output.accept(DELootTables.EldersTemple.MAIN, lootTable()
                 .withPool(lootPool().setRolls(between(6, 12))
                         .add(item(Items.COD).setWeight(12))
@@ -330,7 +331,7 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
         );
     }
 
-    private void fishingShip(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+    private void fishingShip() {
         output.accept(DELootTables.FISHING_SHIP, lootTable()
                 .withPool(lootPool().setRolls(between(11, 15))
                         .add(item(Items.COD).setWeight(9))
@@ -371,7 +372,7 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
         );
     }
 
-    private void flyingDutchman(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+    private void flyingDutchman() {
         output.accept(DELootTables.FLYING_DUTCHMAN, lootTable()
                 .withPool(lootPool().setRolls(between(7, 9))
                         .add(item(Items.NAUTILUS_SHELL).setWeight(2))
@@ -387,7 +388,7 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
                         .add(item(Items.COOKED_SALMON, between(1, 3)).setWeight(5))
                         .add(item(Items.ARROW, between(2, 4)).setWeight(4))
                         .add(item(Items.STRING, between(1, 4)).setWeight(5))
-                        .add(enchantedItem(Items.BOOK, one(), registries, between(6, 14)))
+                        .add(enchantedItem(Items.BOOK, one(), enchantments, between(6, 14)))
                         .add(item(Items.KELP, between(2, 5)).setWeight(8))
                         .add(item(Items.GOLD_INGOT, between(1, 2)).setWeight(3))
                         .add(suspiciousStew(one()).setWeight(3))
@@ -399,7 +400,7 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
                 ));
     }
 
-    private void catacombs(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+    private void catacombs() {
         output.accept(DELootTables.Catacombs.CHEST, lootTable()
                 .withPool(lootPool().setRolls(between(8, 14))
                         .add(item(Items.IRON_INGOT).setWeight(3))
@@ -419,10 +420,10 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
                 .withPool(lootPool().setRolls(between(0, 2))
                         .add(item(Items.DIAMOND).setWeight(2))
                         .add(item(Items.GOLDEN_APPLE).setWeight(2))
-                        .add(item(Items.IRON_HELMET, one()).setWeight(2).apply(enchantWithLevels(registries, between(4, 12))))
-                        .add(item(Items.IRON_CHESTPLATE, one()).setWeight(2).apply(enchantWithLevels(registries, between(4, 12))))
-                        .add(item(Items.IRON_LEGGINGS, one()).setWeight(2).apply(enchantWithLevels(registries, between(4, 12))))
-                        .add(item(Items.IRON_BOOTS, one()).setWeight(2).apply(enchantWithLevels(registries, between(4, 12))))
+                        .add(item(Items.IRON_HELMET, one()).setWeight(2).apply(enchantWithLevels(enchantments, between(4, 12))))
+                        .add(item(Items.IRON_CHESTPLATE, one()).setWeight(2).apply(enchantWithLevels(enchantments, between(4, 12))))
+                        .add(item(Items.IRON_LEGGINGS, one()).setWeight(2).apply(enchantWithLevels(enchantments, between(4, 12))))
+                        .add(item(Items.IRON_BOOTS, one()).setWeight(2).apply(enchantWithLevels(enchantments, between(4, 12))))
                         .add(item(Items.DIAMOND_AXE))
                         .add(item(Items.DIAMOND_SWORD))
                         .add(item(Items.DIAMOND_PICKAXE))
@@ -441,7 +442,7 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
                 lootTable()
                         .withPool(
                                 lootPool()
-                                        .setRolls(exactly(1.0F))
+                                        .setRolls(exactly(1))
                                         .add(lootTableItem(Items.COPPER_INGOT).apply(setCount(between(1, 3))).setWeight(125))
                                         .add(lootTableItem(Items.ARROW).apply(setCount(between(2, 8))).setWeight(100))
                                         .add(lootTableItem(Items.IRON_INGOT).apply(setCount(between(1, 2))).setWeight(100))
@@ -453,9 +454,9 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
         );
     }
 
-    private void mushroomHouse(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+    private void mushroomHouse() {
         output.accept(DELootTables.MUSHROOM_HOUSE, lootTable()
-                .withPool(lootPool().setRolls(between(6, 14)).setBonusRolls(between(0, 3))
+                .withPool(lootPool().setRolls(between(6, 14)).setBonusRolls(ContextFloatProviders.between(0, 3))
                         .add(item(Items.BROWN_MUSHROOM).setWeight(6))
                         .add(item(Items.RED_MUSHROOM).setWeight(6))
                         .add(item(Items.MUSHROOM_STEW).setWeight(3))
@@ -477,9 +478,7 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
         );
     }
 
-    private void pillagerCamp(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
-        var instruments = this.registries.lookupOrThrow(Registries.INSTRUMENT);
-
+    private void pillagerCamp() {
         output.accept(DELootTables.PillagerCamp.GENERAL, lootTable()
                 .withPool(lootPool().setRolls(between(6, 16))
                         .add(item(Items.MAP))
@@ -530,7 +529,7 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
         );
     }
 
-    private void pirateShip(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+    private void pirateShip() {
         output.accept(DELootTables.PIRATE_SHIP, lootTable()
                 .withPool(lootPool().setRolls(between(6, 12))
                         .add(item(Items.COD).setWeight(12))
@@ -557,7 +556,7 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
         );
     }
 
-    private void ruined(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+    private void ruined() {
         output.accept(DELootTables.Ruined.DEFAULT, lootTable()
                 .withPool(lootPool().setRolls(between(2, 4))
                         .add(item(Items.IRON_NUGGET, between(2, 5)).setWeight(6))
@@ -585,17 +584,17 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
                         .add(item(Items.GOLDEN_CARROT))
                 )
                 .withPool(lootPool().setRolls(one()).when(randomChance(0.7f))
-                        .add(item(Items.MAP).apply(() -> DEExplorerMaps.CASTLE))
-                        .add(item(Items.MAP).apply(() -> DEExplorerMaps.DEEP_CRYPT))
-                        .add(item(Items.MAP).apply(() -> DEExplorerMaps.JUNGLE_MONUMENT))
-                        .add(item(Items.MAP).apply(() -> DEExplorerMaps.MONSTER_MAZE))
-                        .add(item(Items.MAP).apply(() -> DEExplorerMaps.MUSHROOM_HOUSE))
+                        .add(item(Items.FILLED_MAP).apply(() -> DEExplorerMaps.castle(structures)))
+                        .add(item(Items.FILLED_MAP).apply(() -> DEExplorerMaps.deepCrypt(structures)))
+                        .add(item(Items.FILLED_MAP).apply(() -> DEExplorerMaps.jungleMonument(structures)))
+                        .add(item(Items.FILLED_MAP).apply(() -> DEExplorerMaps.monsterMaze(structures)))
+                        .add(item(Items.FILLED_MAP).apply(() -> DEExplorerMaps.mushroomHouse(structures)))
                 )
         );
 
         output.accept(DELootTables.Ruined.MINERS_HOUSE, lootTable()
                 .withPool(lootPool().setRolls(between(3, 4))
-                        .add(item(Items.ORANGE_TERRACOTTA, between(2, 6)))
+                        .add(item(Items.DYED_TERRACOTTA.pick(DyeColor.ORANGE), between(2, 6)))
                         .add(item(Items.SPIDER_EYE, between(1, 2)))
                         .add(item(Items.STRING, between(2, 4)))
                         .add(item(Items.BONE, between(1, 3)))
@@ -611,13 +610,13 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
                         .add(item(Items.GOLD_ORE, between(2, 4)).setWeight(2))
                         .add(item(Items.GOLD_NUGGET, between(4, 12)))
                 ).withPool(lootPool().setRolls(one())
-                        .add(item(Items.MAP).apply(() -> DEExplorerMaps.DESERT_TEMPLE))
+                        .add(item(Items.FILLED_MAP).apply(() -> DEExplorerMaps.desertTemple(structures)))
                         .add(empty(2))
                 )
         );
 
         output.accept(DELootTables.Ruined.HAY_STORAGE, lootTable()
-                .withPool(lootPool().setRolls(between(5, 7)).setBonusRolls(one())
+                .withPool(lootPool().setRolls(between(5, 7)).setBonusRolls(ContextFloatProviders.exactly(1))
                         .add(item(Items.MELON_SEEDS, between(2, 5)).setWeight(3))
                         .add(item(Items.MELON_SLICE, between(1, 4)).setWeight(3))
                         .add(item(Items.WHEAT_SEEDS, between(2, 5)).setWeight(4))
@@ -634,7 +633,7 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
         );
 
         output.accept(DELootTables.Ruined.HOUSE, lootTable()
-                .withPool(lootPool().setRolls(between(3, 4)).setBonusRolls(between(1, 2))
+                .withPool(lootPool().setRolls(between(3, 4)).setBonusRolls(ContextFloatProviders.between(1, 2))
                         .add(item(Items.IRON_NUGGET, between(3, 6)).setWeight(6))
                         .add(item(Items.STRING, between(2, 3)).setWeight(7))
                         .add(item(Items.IRON_INGOT).setWeight(3))
@@ -645,7 +644,7 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
                         .add(item(Items.HEART_POTTERY_SHERD))
                         .add(item(Items.HEARTBREAK_POTTERY_SHERD))
                 )
-                .withPool(lootPool().setRolls(between(3, 5)).setBonusRolls(between(2, 3))
+                .withPool(lootPool().setRolls(between(3, 5)).setBonusRolls(ContextFloatProviders.between(2, 3))
                         .add(item(Items.WHEAT, between(3, 4)).setWeight(4))
                         .add(item(Items.WHEAT_SEEDS, between(1, 5)).setWeight(5))
                         .add(item(Items.MELON_SEEDS, between(1, 3)).setWeight(5))
@@ -658,17 +657,17 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
         );
     }
 
-    private void stables(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+    private void stables() {
         output.accept(DELootTables.STABLES, lootTable()
-                .withPool(lootPool().setRolls(one()).setBonusRolls(one())
+                .withPool(lootPool().setRolls(one()).setBonusRolls(ContextFloatProviders.exactly(1))
                         .add(item(Items.LEATHER_HORSE_ARMOR).setWeight(4))
                         .add(item(Items.IRON_HORSE_ARMOR).setWeight(3))
                         .add(item(Items.GOLDEN_HORSE_ARMOR).setWeight(2))
                         .add(item(Items.DIAMOND_HORSE_ARMOR))
                         .add(item(Items.LEATHER, between(1, 5)).setWeight(3))
-                        .add(tag(ItemTags.BUNDLES, 3, one()))
+                        .add(expandTag(items.getOrThrow(ItemTags.BUNDLES)).setWeight(3))
                 )
-                .withPool(lootPool().setRolls(between(7, 10)).setBonusRolls(between(0, 3))
+                .withPool(lootPool().setRolls(between(7, 10)).setBonusRolls(ContextFloatProviders.between(0, 3))
                         .add(item(Items.ROTTEN_FLESH).setWeight(5))
                         .add(item(Items.BONE).setWeight(7))
                         .add(item(Items.STRING).setWeight(6))
@@ -678,12 +677,12 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
                         .add(item(Items.WHEAT_SEEDS).setWeight(6))
                         .add(item(Items.LEAD).setWeight(3))
                         .add(item(Items.IRON_INGOT))
-                        .add(tag(ItemTags.CANDLES).when(randomChance(0.3f)))
+                        .add(expandTag(items.getOrThrow(ItemTags.CANDLES)).when(randomChance(0.3f)))
                 )
         );
     }
 
-    private void sunkenShrine(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+    private void sunkenShrine() {
         output.accept(DELootTables.SUNKEN_SHRINE, lootTable()
                 .withPool(lootPool().setRolls(between(6, 11))
                         .add(item(Items.COD).setWeight(12))
@@ -725,7 +724,7 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
         );
     }
 
-    private void towerOfTheUndead(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+    private void towerOfTheUndead() {
         output.accept(DELootTables.TowerOfTheUndead.TREASURE, lootTable()
                 .withPool(lootPool().setRolls(between(10, 18))
                         .add(item(Items.GOLD_NUGGET, between(1, 2)).setWeight(5))
@@ -768,7 +767,7 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
                         .add(item(Items.IRON_CHESTPLATE))
                         .add(item(Items.IRON_LEGGINGS))
                         .add(item(Items.IRON_BOOTS))
-                        .add(enchantedItem(Items.BOOK, one(), registries, between(4, 10)))
+                        .add(enchantedItem(Items.BOOK, one(), enchantments, between(4, 10)))
                 )
                 .withPool(lootPool().setRolls(one())
                         .add(empty(7))
@@ -781,21 +780,21 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
         );
     }
 
-    private void treeHouse(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+    private void treeHouse() {
         output.accept(DELootTables.TreeHouse.ROOF, lootTable()
                 .withPool(lootPool().setRolls(between(4, 8))
                         .add(item(Items.DIAMOND))
                         .add(item(Items.IRON_NUGGET, between(1, 3)).setWeight(4))
                         .add(item(Items.IRON_INGOT).setWeight(3))
                         .add(item(Items.SPYGLASS))
-                        .add(tag(ItemTags.BUNDLES))
+                        .add(expandTag(items.getOrThrow(ItemTags.BUNDLES)))
                         .add(item(Items.COCOA_BEANS, between(1, 2)).setWeight(6))
                         .add(item(Items.MELON_SEEDS, between(1, 3)).setWeight(6))
                 )
         );
 
         output.accept(DELootTables.TreeHouse.KITCHEN, lootTable()
-                .withPool(lootPool().setRolls(between(10, 17)).setBonusRolls(between(2, 5))
+                .withPool(lootPool().setRolls(between(10, 17)).setBonusRolls(ContextFloatProviders.between(2, 5))
                         .add(item(Items.MELON_SLICE).setWeight(3))
                         .add(item(Items.MELON))
                         .add(item(Items.PUMPKIN))
@@ -811,7 +810,7 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
         );
     }
 
-    private void watchTower(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+    private void watchTower() {
         output.accept(DELootTables.WATCH_TOWER, lootTable()
                 .withPool(lootPool().setRolls(between(4, 10))
                         .add(item(Items.IRON_CHAIN, between(1, 3)).setWeight(5))
@@ -833,27 +832,27 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
                 )
                 .withPool(lootPool().setRolls(between(1, 2))
                         .add(item(Items.DIAMOND).setWeight(2))
-                        .add(item(Items.SHIELD).apply(setDamage(between(0.8f, 1))).setWeight(2))
-                        .add(item(Items.BOW).apply(setDamage(between(0.8f, 1))).setWeight(2))
-                        .add(item(Items.CROSSBOW).apply(setDamage(between(0.8f, 1))).setWeight(2))
-                        .add(item(Items.IRON_SWORD).apply(setDamage(between(0.8f, 1))))
-                        .add(item(Items.IRON_AXE).apply(setDamage(between(0.8f, 1))))
-                        .add(item(Items.IRON_SPEAR).apply(setDamage(between(0.8f, 1))))
-                        .add(item(Items.IRON_HELMET).apply(setDamage(between(0.8f, 1))))
-                        .add(item(Items.IRON_CHESTPLATE).apply(setDamage(between(0.8f, 1))))
-                        .add(item(Items.IRON_LEGGINGS).apply(setDamage(between(0.8f, 1))))
-                        .add(item(Items.IRON_BOOTS).apply(setDamage(between(0.8f, 1))))
-                        .add(item(Items.COPPER_SWORD).apply(setDamage(between(0.8f, 1))))
-                        .add(item(Items.COPPER_AXE).apply(setDamage(between(0.8f, 1))))
-                        .add(item(Items.COPPER_SPEAR).apply(setDamage(between(0.8f, 1))))
-                        .add(item(Items.COPPER_HELMET).apply(setDamage(between(0.8f, 1))))
-                        .add(item(Items.COPPER_CHESTPLATE).apply(setDamage(between(0.8f, 1))))
-                        .add(item(Items.COPPER_LEGGINGS).apply(setDamage(between(0.8f, 1))))
-                        .add(item(Items.COPPER_BOOTS).apply(setDamage(between(0.8f, 1))))
-                        .add(item(Items.CHAINMAIL_HELMET).apply(setDamage(between(0.8f, 1))))
-                        .add(item(Items.CHAINMAIL_CHESTPLATE).apply(setDamage(between(0.8f, 1))))
-                        .add(item(Items.CHAINMAIL_LEGGINGS).apply(setDamage(between(0.8f, 1))))
-                        .add(item(Items.CHAINMAIL_BOOTS).apply(setDamage(between(0.8f, 1))))
+                        .add(item(Items.SHIELD).apply(setDamage(ContextFloatProviders.between(0.8f, 1))).setWeight(2))
+                        .add(item(Items.BOW).apply(setDamage(ContextFloatProviders.between(0.8f, 1))).setWeight(2))
+                        .add(item(Items.CROSSBOW).apply(setDamage(ContextFloatProviders.between(0.8f, 1))).setWeight(2))
+                        .add(item(Items.IRON_SWORD).apply(setDamage(ContextFloatProviders.between(0.8f, 1))))
+                        .add(item(Items.IRON_AXE).apply(setDamage(ContextFloatProviders.between(0.8f, 1))))
+                        .add(item(Items.IRON_SPEAR).apply(setDamage(ContextFloatProviders.between(0.8f, 1))))
+                        .add(item(Items.IRON_HELMET).apply(setDamage(ContextFloatProviders.between(0.8f, 1))))
+                        .add(item(Items.IRON_CHESTPLATE).apply(setDamage(ContextFloatProviders.between(0.8f, 1))))
+                        .add(item(Items.IRON_LEGGINGS).apply(setDamage(ContextFloatProviders.between(0.8f, 1))))
+                        .add(item(Items.IRON_BOOTS).apply(setDamage(ContextFloatProviders.between(0.8f, 1))))
+                        .add(item(Items.COPPER_SWORD).apply(setDamage(ContextFloatProviders.between(0.8f, 1))))
+                        .add(item(Items.COPPER_AXE).apply(setDamage(ContextFloatProviders.between(0.8f, 1))))
+                        .add(item(Items.COPPER_SPEAR).apply(setDamage(ContextFloatProviders.between(0.8f, 1))))
+                        .add(item(Items.COPPER_HELMET).apply(setDamage(ContextFloatProviders.between(0.8f, 1))))
+                        .add(item(Items.COPPER_CHESTPLATE).apply(setDamage(ContextFloatProviders.between(0.8f, 1))))
+                        .add(item(Items.COPPER_LEGGINGS).apply(setDamage(ContextFloatProviders.between(0.8f, 1))))
+                        .add(item(Items.COPPER_BOOTS).apply(setDamage(ContextFloatProviders.between(0.8f, 1))))
+                        .add(item(Items.CHAINMAIL_HELMET).apply(setDamage(ContextFloatProviders.between(0.8f, 1))))
+                        .add(item(Items.CHAINMAIL_CHESTPLATE).apply(setDamage(ContextFloatProviders.between(0.8f, 1))))
+                        .add(item(Items.CHAINMAIL_LEGGINGS).apply(setDamage(ContextFloatProviders.between(0.8f, 1))))
+                        .add(item(Items.CHAINMAIL_BOOTS).apply(setDamage(ContextFloatProviders.between(0.8f, 1))))
                         .add(item(Items.WAYFINDER_ARMOR_TRIM_SMITHING_TEMPLATE).setWeight(2))
                 ).withPool(lootPool().setRolls(one())
                         .add(item(Items.SPYGLASS).setWeight(9))
@@ -866,7 +865,7 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
         );
     }
 
-    private void witchTower(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+    private void witchTower() {
         output.accept(DELootTables.WITCH_TOWER, lootTable()
                 .withPool(lootPool().setRolls(between(6, 9))
                         .add(item(Items.SPIDER_EYE, between(2, 3)))
@@ -885,10 +884,10 @@ public record DEStructureChestLootProvider(HolderLookup.Provider registries) imp
                         .add(item(Items.RABBIT_FOOT))
                         .add(item(Items.NAME_TAG))
                         .add(item(Items.GOLDEN_APPLE))
-                        .add(enchantedItem(Items.BOOK, one(), registries, between(6, 13)))));
+                        .add(enchantedItem(Items.BOOK, one(), enchantments, between(6, 13)))));
     }
 
-    private void fuel(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+    private void fuel() {
         output.accept(DELootTables.FUEL_COAL, lootTable()
                 .withPool(lootPool().setRolls(one())
                         .add(item(Items.COAL, between(0, 5)))

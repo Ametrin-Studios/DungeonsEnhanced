@@ -1,16 +1,17 @@
 package com.ametrin.dungeons_enhanced.registry;
 
+import com.ametrin.block_variants.BlockVariants;
+import com.ametrin.block_variants.registry.BVBlocks;
 import com.ametrin.dungeons_enhanced.DungeonsEnhanced;
 import com.ametrin.structures.fixture.*;
 import com.ametrin.structures.registry.ASRegistries;
 import com.ametrin.structures.spawner.EntityDataBuilder;
-import com.barion.block_variants.BlockVariants;
-import com.barion.block_variants.registry.BVOtherBlocks;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.data.BlockFamily;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
@@ -29,15 +30,15 @@ public final class DEFixturePresets {
     public static void bootstrap(BootstrapContext<FixturePreset> context) {
         var biomes = context.lookup(Registries.BIOME);
         context.register(key(DEStructureIDs.CATACOMBS + "/victor"), FixturePreset.builder()
-                .add(1, EntityFixture.of(EntityDataBuilder.of(EntityType.ZOMBIE_VILLAGER)
+                .add(1, EntityFixture.of(EntityDataBuilder.of(EntityTypes.ZOMBIE_VILLAGER)
                         .maxHealth(40)
                                 .equip(EquipmentSlot.MAINHAND, Items.COPPER_AXE)
-                        .deathLootTable(Blocks.LIGHTNING_ROD.getLootTable().orElseThrow())
+                        .deathLootTable(Blocks.LIGHTNING_ROD.weathering().unaffected().getLootTable().orElseThrow())
                         .name(Component.translatable(VIKTOR_TRANSLATION_KEY)))
                 ).build());
 
         context.register(key(DEStructureIDs.FLYING_DUTCHMAN + "/hendrik_van_der_decken"), FixturePreset.builder()
-                .add(1, EntityFixture.of(EntityDataBuilder.of(EntityType.SKELETON)
+                .add(1, EntityFixture.of(EntityDataBuilder.of(EntityTypes.SKELETON)
                                 .leftHanded()
                                 .maxHealth(40)
                                 .name(Component.translatable(HENDRIK_VAN_DER_DECKEN_TRANSLATION_KEY))
@@ -46,7 +47,7 @@ public final class DEFixturePresets {
                 ).build());
 
         context.register(key(DEStructureIDs.MONSTER_MAZE + "/zombie_king"), FixturePreset.builder()
-                .add(1, EntityFixture.of(EntityDataBuilder.of(EntityType.ZOMBIE)
+                .add(1, EntityFixture.of(EntityDataBuilder.of(EntityTypes.ZOMBIE)
                                 .maxHealth(40)
                                 .name(Component.translatable(ZOMBIE_KING_TRANSLATION_KEY)))
                         .withEquipment(DELootTables.MonsterMaze.EQUIPMENT_ZOMBIE_KING)
@@ -77,15 +78,15 @@ public final class DEFixturePresets {
                 .build());
 
         context.register(key("biome_based_zombie_spawner"), FixturePreset.builder()
-                .add(1000, SpawnerFixture.of(EntityType.HUSK), new FixtureConditions.InBiome(biomes.getOrThrow(Tags.Biomes.IS_SANDY)))
-                .add(1, SpawnerFixture.of(EntityType.ZOMBIE))
+                .add(1000, SpawnerFixture.of(EntityTypes.HUSK), new FixtureConditions.InBiome(biomes.getOrThrow(Tags.Biomes.IS_SANDY)))
+                .add(1, SpawnerFixture.of(EntityTypes.ZOMBIE))
                 .build());
 
         context.register(key("biome_based_skeleton_spawner"), FixturePreset.builder()
-                .add(1000, SpawnerFixture.of(EntityType.BOGGED), new FixtureConditions.InBiome(biomes.getOrThrow(Tags.Biomes.IS_SWAMP)))
-                .add(1000, SpawnerFixture.of(EntityType.STRAY), new FixtureConditions.InBiome(biomes.getOrThrow(Tags.Biomes.IS_COLD_OVERWORLD)))
-                .add(1000, SpawnerFixture.of(EntityType.PARCHED), new FixtureConditions.InBiome(biomes.getOrThrow(Tags.Biomes.IS_HOT_OVERWORLD)))
-                .add(1, SpawnerFixture.of(EntityType.SKELETON))
+                .add(1000, SpawnerFixture.of(EntityTypes.BOGGED), new FixtureConditions.InBiome(biomes.getOrThrow(Tags.Biomes.IS_SWAMP)))
+                .add(1000, SpawnerFixture.of(EntityTypes.STRAY), new FixtureConditions.InBiome(biomes.getOrThrow(Tags.Biomes.IS_COLD_OVERWORLD)))
+                .add(1000, SpawnerFixture.of(EntityTypes.PARCHED), new FixtureConditions.InBiome(biomes.getOrThrow(Tags.Biomes.IS_HOT_OVERWORLD)))
+                .add(1, SpawnerFixture.of(EntityTypes.SKELETON))
                 .build());
 
 
@@ -125,12 +126,12 @@ public final class DEFixturePresets {
                 .build());
 
         context.register(key("undead_horse"), FixturePreset.builder()
-                .entity(1, EntityType.ZOMBIE_HORSE)
-                .entity(1, EntityType.SKELETON_HORSE)
+                .entity(1, EntityTypes.ZOMBIE_HORSE)
+                .entity(1, EntityTypes.SKELETON_HORSE)
                 .build());
 
         context.register(key("dark_prismarine_wall"), FixturePreset.builder()
-                .add(1000, new BlockStateFixture(BVOtherBlocks.DARK_PRISMARINE_WALL.get().defaultBlockState()), new FixtureConditions.NeoForge(new ModLoadedCondition(BlockVariants.MOD_ID)))
+                .add(1000, new BlockStateFixture(BVBlocks.DARK_PRISMARINE.pick(BlockFamily.Variant.WALL).get().defaultBlockState()), new FixtureConditions.NeoForge(new ModLoadedCondition(BlockVariants.MOD_ID)))
                 .add(1, new BlockStateFixture(Blocks.PRISMARINE_WALL.defaultBlockState()))
                 .build());
     }

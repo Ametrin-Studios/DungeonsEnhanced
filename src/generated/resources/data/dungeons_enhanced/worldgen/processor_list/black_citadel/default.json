@@ -2,17 +2,13 @@
   "processors": [
     {
       "chance": 0.1,
-      "change_to": {
-        "Name": "minecraft:cracked_polished_blackstone_bricks"
-      },
+      "change_to": "minecraft:cracked_polished_blackstone_bricks",
       "condition": "minecraft:polished_blackstone_bricks",
       "processor_type": "ametrin_structures:replace_block"
     },
     {
       "chance": 0.1,
-      "change_to": {
-        "Name": "minecraft:cracked_nether_bricks"
-      },
+      "change_to": "minecraft:cracked_nether_bricks",
       "condition": "minecraft:nether_bricks",
       "processor_type": "ametrin_structures:replace_block"
     }

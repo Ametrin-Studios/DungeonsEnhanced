@@ -2,7 +2,6 @@
   "type": "minecraft:chest",
   "pools": [
     {
-      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:item",
@@ -61,8 +60,8 @@
       ],
       "rolls": {
         "type": "minecraft:uniform",
-        "max": 22.0,
-        "min": 11.0
+        "max": 22,
+        "min": 11
       }
     }
   ],

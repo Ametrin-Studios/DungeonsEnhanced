@@ -2,7 +2,6 @@
   "type": "minecraft:chest",
   "pools": [
     {
-      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:item",
@@ -16,116 +15,89 @@
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 4.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 4,
+              "min": 1
             }
-          ],
+          },
           "name": "minecraft:obsidian",
           "weight": 13
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "conditions": [
-                {
-                  "chance": 0.5,
-                  "condition": "minecraft:random_chance"
-                }
-              ],
-              "function": "minecraft:enchant_randomly",
-              "options": "#minecraft:on_random_loot"
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:enchant_randomly",
+            "condition": {
+              "type": "minecraft:random_chance",
+              "chance": 0.5
+            },
+            "options": "#minecraft:on_random_loot"
+          },
           "name": "minecraft:diamond_sword",
           "weight": 2
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "conditions": [
-                {
-                  "chance": 0.5,
-                  "condition": "minecraft:random_chance"
-                }
-              ],
-              "function": "minecraft:enchant_randomly",
-              "options": "#minecraft:on_random_loot"
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:enchant_randomly",
+            "condition": {
+              "type": "minecraft:random_chance",
+              "chance": 0.5
+            },
+            "options": "#minecraft:on_random_loot"
+          },
           "name": "minecraft:diamond_pickaxe",
           "weight": 2
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "conditions": [
-                {
-                  "chance": 0.5,
-                  "condition": "minecraft:random_chance"
-                }
-              ],
-              "function": "minecraft:enchant_randomly",
-              "options": "#minecraft:on_random_loot"
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:enchant_randomly",
+            "condition": {
+              "type": "minecraft:random_chance",
+              "chance": 0.5
+            },
+            "options": "#minecraft:on_random_loot"
+          },
           "name": "minecraft:diamond_helmet"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "conditions": [
-                {
-                  "chance": 0.5,
-                  "condition": "minecraft:random_chance"
-                }
-              ],
-              "function": "minecraft:enchant_randomly",
-              "options": "#minecraft:on_random_loot"
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:enchant_randomly",
+            "condition": {
+              "type": "minecraft:random_chance",
+              "chance": 0.5
+            },
+            "options": "#minecraft:on_random_loot"
+          },
           "name": "minecraft:diamond_chestplate"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "conditions": [
-                {
-                  "chance": 0.5,
-                  "condition": "minecraft:random_chance"
-                }
-              ],
-              "function": "minecraft:enchant_randomly",
-              "options": "#minecraft:on_random_loot"
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:enchant_randomly",
+            "condition": {
+              "type": "minecraft:random_chance",
+              "chance": 0.5
+            },
+            "options": "#minecraft:on_random_loot"
+          },
           "name": "minecraft:diamond_leggings"
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "conditions": [
-                {
-                  "chance": 0.5,
-                  "condition": "minecraft:random_chance"
-                }
-              ],
-              "function": "minecraft:enchant_randomly",
-              "options": "#minecraft:on_random_loot"
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:enchant_randomly",
+            "condition": {
+              "type": "minecraft:random_chance",
+              "chance": 0.5
+            },
+            "options": "#minecraft:on_random_loot"
+          },
           "name": "minecraft:diamond_boots"
         },
         {
@@ -150,12 +122,10 @@
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "function": "minecraft:enchant_randomly",
-              "options": "#minecraft:on_random_loot"
-            }
-          ],
+          "modifier": {
+            "type": "minecraft:enchant_randomly",
+            "options": "#minecraft:on_random_loot"
+          },
           "name": "minecraft:book",
           "weight": 3
         },
@@ -176,29 +146,25 @@
         },
         {
           "type": "minecraft:item",
-          "functions": [
-            {
-              "add": false,
-              "count": {
-                "type": "minecraft:uniform",
-                "max": 3.0,
-                "min": 1.0
-              },
-              "function": "minecraft:set_count"
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 3,
+              "min": 1
             }
-          ],
+          },
           "name": "minecraft:gold_ingot",
           "weight": 20
         }
       ],
       "rolls": {
         "type": "minecraft:uniform",
-        "max": 17.0,
-        "min": 13.0
+        "max": 17,
+        "min": 13
       }
     },
     {
-      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:empty",
@@ -209,10 +175,9 @@
           "name": "minecraft:netherite_upgrade_smithing_template"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     },
     {
-      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:empty",
@@ -223,10 +188,9 @@
           "name": "minecraft:rib_armor_trim_smithing_template"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     },
     {
-      "bonus_rolls": 0.0,
       "entries": [
         {
           "type": "minecraft:empty",
@@ -237,7 +201,7 @@
           "name": "minecraft:piglin_banner_pattern"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "dungeons_enhanced:chests/black_citadel/treasure"

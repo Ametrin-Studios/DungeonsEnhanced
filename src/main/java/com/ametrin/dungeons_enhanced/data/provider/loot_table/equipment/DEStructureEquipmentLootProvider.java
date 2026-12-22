@@ -1,11 +1,8 @@
 package com.ametrin.dungeons_enhanced.data.provider.loot_table.equipment;
 
 import com.ametrin.dungeons_enhanced.registry.DELootTables;
-import net.minecraft.core.HolderLookup;
+import com.ametrinstudios.ametrin.data.provider.loot_table.ExtendedLootSubProvider;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.data.loot.LootTableSubProvider;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.DyedItemColor;
@@ -16,19 +13,22 @@ import net.minecraft.world.level.storage.loot.functions.SetComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetEnchantmentsFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 
-import java.util.function.BiConsumer;
-
 import static com.ametrinstudios.ametrin.data.LootTableProviderHelper.*;
+import static net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.exactly;
 
-public record DEStructureEquipmentLootProvider(HolderLookup.Provider registries) implements LootTableSubProvider {
-    @Override
-    public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
-        deepCrypt(output);
-        flyingDutchman(output);
-        icePit(output);
+public final class DEStructureEquipmentLootProvider extends ExtendedLootSubProvider {
+    public DEStructureEquipmentLootProvider(Context output) {
+        super(output);
     }
 
-    private void deepCrypt(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+    @Override
+    public void run() {
+        deepCrypt();
+        flyingDutchman();
+        icePit();
+    }
+
+    private void deepCrypt() {
         var black = new DyedItemColor(DyeColor.BLACK.getTextureDiffuseColor() & 0xFFFFFF);
         var red = new DyedItemColor(DyeColor.RED.getTextureDiffuseColor() & 0xFFFFFF);
         output.accept(DELootTables.DeepCrypt.EQUIPMENT_SKELETON, LootTable.lootTable()
@@ -58,15 +58,13 @@ public record DEStructureEquipmentLootProvider(HolderLookup.Provider registries)
         );
     }
 
-    private void flyingDutchman(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
-        var enchantments = registries.lookupOrThrow(Registries.ENCHANTMENT);
-
+    private void flyingDutchman() {
         output.accept(DELootTables.EQUIPMENT_HENDRICK_VAN_DER_DECKEN, LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(one())
                         .add(item(Items.BOW).apply(new SetEnchantmentsFunction.Builder()
-                                .withEnchantment(enchantments.getOrThrow(Enchantments.FLAME), one())
-                                .withEnchantment(enchantments.getOrThrow(Enchantments.PUNCH), one())
-                                .withEnchantment(enchantments.getOrThrow(Enchantments.POWER), number(4))
+                                .withEnchantment(enchantments.getOrThrow(Enchantments.FLAME), exactly(1))
+                                .withEnchantment(enchantments.getOrThrow(Enchantments.PUNCH), exactly(1))
+                                .withEnchantment(enchantments.getOrThrow(Enchantments.POWER), exactly(4))
                         ))
                 )
                 .withPool(LootPool.lootPool().setRolls(one())
@@ -98,7 +96,7 @@ public record DEStructureEquipmentLootProvider(HolderLookup.Provider registries)
         );
     }
 
-    private void icePit(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+    private void icePit() {
         output.accept(DELootTables.IcePit.EQUIPMENT_ARMOR_STAND, LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(one())
                         .add(item(Items.LEATHER_HELMET).setWeight(2))

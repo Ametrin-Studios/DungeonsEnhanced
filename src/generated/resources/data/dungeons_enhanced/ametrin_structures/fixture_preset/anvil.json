@@ -2,30 +2,15 @@
   "fixtures": [
     {
       "type": "ametrin_structures:block_state",
-      "state": {
-        "Name": "minecraft:anvil",
-        "Properties": {
-          "facing": "north"
-        }
-      }
+      "state": "minecraft:anvil"
     },
     {
       "type": "ametrin_structures:block_state",
-      "state": {
-        "Name": "minecraft:chipped_anvil",
-        "Properties": {
-          "facing": "north"
-        }
-      }
+      "state": "minecraft:chipped_anvil"
     },
     {
       "type": "ametrin_structures:block_state",
-      "state": {
-        "Name": "minecraft:damaged_anvil",
-        "Properties": {
-          "facing": "north"
-        }
-      }
+      "state": "minecraft:damaged_anvil"
     }
   ]
 }

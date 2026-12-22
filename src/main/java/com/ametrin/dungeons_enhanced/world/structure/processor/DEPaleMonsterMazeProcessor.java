@@ -1,6 +1,5 @@
 package com.ametrin.dungeons_enhanced.world.structure.processor;
 
-import com.ametrin.dungeons_enhanced.registry.DEProcessorTypes;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.LevelReader;
@@ -10,11 +9,10 @@ import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.VineBlock;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import org.jspecify.annotations.Nullable;
 
-public final class DEPaleMonsterMazeProcessor extends StructureProcessor {
+public final class DEPaleMonsterMazeProcessor implements StructureProcessor {
     public static final DEPaleMonsterMazeProcessor INSTANCE = new DEPaleMonsterMazeProcessor();
     public static final MapCodec<DEPaleMonsterMazeProcessor> CODEC = MapCodec.unit(INSTANCE);
 
@@ -48,7 +46,7 @@ public final class DEPaleMonsterMazeProcessor extends StructureProcessor {
     }
 
     @Override
-    protected StructureProcessorType<?> getType() {
-        return DEProcessorTypes.PALE_MONSTER_MAZE.get();
+    public MapCodec<? extends StructureProcessor> codec() {
+        return CODEC;
     }
 }

@@ -1,27 +1,29 @@
 package com.ametrin.dungeons_enhanced.data.provider.loot_table.chest;
 
 import com.ametrin.dungeons_enhanced.registry.DELootTables;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.loot.LootTableSubProvider;
-import net.minecraft.resources.ResourceKey;
+import com.ametrinstudios.ametrin.data.provider.loot_table.ExtendedLootSubProvider;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
-import net.minecraft.world.level.storage.loot.functions.EnchantWithLevelsFunction;
-
-import java.util.function.BiConsumer;
 
 import static com.ametrinstudios.ametrin.data.LootTableProviderHelper.*;
+import static net.minecraft.world.level.storage.loot.entries.TagEntry.expandTag;
+import static net.minecraft.world.level.storage.loot.functions.EnchantWithLevelsFunction.enchantWithLevels;
+import static net.minecraft.world.level.storage.loot.functions.SetItemCountFunction.setCount;
 import static net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition.randomChance;
-import static net.minecraft.world.level.storage.loot.providers.number.UniformGenerator.between;
+import static net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.between;
 
 
-public record DEMonsterMazeChestLootProvider(HolderLookup.Provider registries) implements LootTableSubProvider {
+public final class DEMonsterMazeChestLootProvider extends ExtendedLootSubProvider {
+
+    public DEMonsterMazeChestLootProvider(Context output) {
+        super(output);
+    }
 
     @Override
-    public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+    public void run() {
         output.accept(DELootTables.MonsterMaze.BREWERY, LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(between(10, 15))
                         .add(item(Items.REDSTONE).setWeight(2))
@@ -41,7 +43,7 @@ public record DEMonsterMazeChestLootProvider(HolderLookup.Provider registries) i
                         .add(item(Items.TURTLE_SCUTE).setWeight(2))
                 )
                 .withPool(LootPool.lootPool().setRolls(between(0, 1))
-                        .add(tag(ItemTags.CANDLES, 1, between(1, 2)))
+                        .add(expandTag(items.getOrThrow(ItemTags.CANDLES)).apply(setCount(between(1, 2))))
                 )
                 .withPool(LootPool.lootPool().setRolls(between(0, 1))
                         .add(potion(Potions.HEALING, one()))
@@ -74,7 +76,7 @@ public record DEMonsterMazeChestLootProvider(HolderLookup.Provider registries) i
                         .add(item(Items.GOLD_NUGGET, between(4, 10)).setWeight(4))
                         .add(item(Items.GOLD_BLOCK))
                         .add(item(Items.PUMPKIN).setWeight(2))
-                        .add(enchantedItem(Items.BOOK, one(), registries, between(6, 14)))
+                        .add(enchantedItem(Items.BOOK, one(), enchantments, between(6, 14)))
                         .add(item(Items.GOLD_INGOT, between(2, 3)).setWeight(4))
                 )
         );
@@ -98,11 +100,11 @@ public record DEMonsterMazeChestLootProvider(HolderLookup.Provider registries) i
                         .add(potion(Potions.STRENGTH, one()).when(randomChance(0.5f)))
                 )
                 .withPool(LootPool.lootPool().setRolls(between(0, 1))
-                        .add(enchantedItem(Items.STONE_PICKAXE, one(), registries, between(5, 10)).setWeight(5))
-                        .add(enchantedItem(Items.GOLDEN_PICKAXE, one(), registries, between(4, 9)).setWeight(6))
-                        .add(enchantedItem(Items.COPPER_PICKAXE, one(), registries, between(3, 8)).setWeight(2))
-                        .add(enchantedItem(Items.IRON_PICKAXE, one(), registries, between(3, 8)).setWeight(2))
-                        .add(enchantedItem(Items.DIAMOND_PICKAXE, one(), registries, between(2, 7)))
+                        .add(enchantedItem(Items.STONE_PICKAXE, one(), enchantments, between(5, 10)).setWeight(5))
+                        .add(enchantedItem(Items.GOLDEN_PICKAXE, one(), enchantments, between(4, 9)).setWeight(6))
+                        .add(enchantedItem(Items.COPPER_PICKAXE, one(), enchantments, between(3, 8)).setWeight(2))
+                        .add(enchantedItem(Items.IRON_PICKAXE, one(), enchantments, between(3, 8)).setWeight(2))
+                        .add(enchantedItem(Items.DIAMOND_PICKAXE, one(), enchantments, between(2, 7)))
                 )
                 .withPool(LootPool.lootPool().setRolls(between(0, 2))
                         .add(potion(Potions.HEALING, one()))
@@ -141,13 +143,13 @@ public record DEMonsterMazeChestLootProvider(HolderLookup.Provider registries) i
                         .add(item(Items.EXPERIENCE_BOTTLE).setWeight(3))
                         .add(item(Items.DIAMOND).setWeight(2))
                         .add(item(Items.GOLD_BLOCK).setWeight(2))
-                        .add(item(Items.BOOK).setWeight(2).apply(EnchantWithLevelsFunction.enchantWithLevels(registries, between(10, 22)).when(randomChance(0.7f))))
-                        .add(item(Items.BOW).apply(EnchantWithLevelsFunction.enchantWithLevels(registries, between(12, 16)).when(randomChance(0.7f))))
-                        .add(item(Items.CROSSBOW).apply(EnchantWithLevelsFunction.enchantWithLevels(registries, between(12, 16)).when(randomChance(0.7f))))
-                        .add(item(Items.DIAMOND_HELMET).apply(EnchantWithLevelsFunction.enchantWithLevels(registries, between(12, 16)).when(randomChance(0.7f))))
-                        .add(item(Items.DIAMOND_CHESTPLATE).apply(EnchantWithLevelsFunction.enchantWithLevels(registries, between(12, 16)).when(randomChance(0.7f))))
-                        .add(item(Items.DIAMOND_LEGGINGS).apply(EnchantWithLevelsFunction.enchantWithLevels(registries, between(12, 16)).when(randomChance(0.7f))))
-                        .add(item(Items.DIAMOND_BOOTS).apply(EnchantWithLevelsFunction.enchantWithLevels(registries, between(12, 16)).when(randomChance(0.7f))))
+                        .add(item(Items.BOOK).setWeight(2).apply(enchantWithLevels(enchantments, between(10, 22)).when(randomChance(0.7f))))
+                        .add(item(Items.BOW).apply(enchantWithLevels(enchantments, between(12, 16)).when(randomChance(0.7f))))
+                        .add(item(Items.CROSSBOW).apply(enchantWithLevels(enchantments, between(12, 16)).when(randomChance(0.7f))))
+                        .add(item(Items.DIAMOND_HELMET).apply(enchantWithLevels(enchantments, between(12, 16)).when(randomChance(0.7f))))
+                        .add(item(Items.DIAMOND_CHESTPLATE).apply(enchantWithLevels(enchantments, between(12, 16)).when(randomChance(0.7f))))
+                        .add(item(Items.DIAMOND_LEGGINGS).apply(enchantWithLevels(enchantments, between(12, 16)).when(randomChance(0.7f))))
+                        .add(item(Items.DIAMOND_BOOTS).apply(enchantWithLevels(enchantments, between(12, 16)).when(randomChance(0.7f))))
                 )
                 .withPool(LootPool.lootPool().setRolls(between(0, 1))
                         .add(item(Items.MUSIC_DISC_11))

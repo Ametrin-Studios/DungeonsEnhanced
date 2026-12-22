@@ -3,17 +3,15 @@
   "criteria": {
     "entered_mushroom_house": {
       "conditions": {
-        "player": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "location": {
-                "structures": "dungeons_enhanced:mushroom_house"
-              }
+        "player": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:location": {
+              "structures": "dungeons_enhanced:mushroom_house"
             }
           }
-        ]
+        }
       },
       "trigger": "minecraft:location"
     }

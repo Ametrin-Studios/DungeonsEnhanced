@@ -2,46 +2,40 @@
   "additional_wants": {
     "id": "minecraft:compass"
   },
-  "given_item_modifiers": [
+  "given_item_modifier": [
     {
-      "function": "minecraft:sequence",
-      "functions": [
-        {
-          "decoration": "minecraft:target_x",
-          "destination": "dungeons_enhanced:on_monster_maze_explorer_maps",
-          "function": "minecraft:exploration_map",
-          "skip_existing_chunks": false
-        },
-        {
-          "function": "minecraft:set_name",
-          "name": {
-            "translate": "filled_map.dungeons_enhanced.monster_maze"
-          },
-          "target": "item_name"
-        }
-      ]
+      "type": "minecraft:exploration_map",
+      "decoration": "minecraft:target_x",
+      "destination": "#dungeons_enhanced:on_monster_maze_explorer_maps",
+      "skip_existing_chunks": false
     },
     {
-      "function": "minecraft:filtered",
+      "type": "minecraft:set_name",
+      "name": {
+        "translate": "filled_map.dungeons_enhanced.monster_maze"
+      },
+      "target": "item_name"
+    },
+    {
+      "type": "minecraft:filtered",
       "item_filter": {
-        "items": "minecraft:filled_map",
         "predicates": {
           "minecraft:map_id": {}
         }
       },
       "on_fail": {
-        "function": "minecraft:discard"
+        "type": "minecraft:discard"
       }
     }
   ],
   "gives": {
-    "id": "minecraft:map"
+    "id": "minecraft:filled_map"
   },
-  "max_uses": 12.0,
+  "max_uses": 12,
   "reputation_discount": 0.2,
   "wants": {
-    "count": 15.0,
+    "count": 15,
     "id": "minecraft:emerald"
   },
-  "xp": 10.0
+  "xp": 10
 }

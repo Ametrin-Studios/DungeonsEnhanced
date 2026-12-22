@@ -3,8 +3,8 @@
     {
       "type": "ametrin_structures:loot_container",
       "block": {
-        "Name": "minecraft:chest",
-        "Properties": {
+        "id": "minecraft:chest",
+        "properties": {
           "type": "right",
           "facing": "north",
           "waterlogged": "false"
@@ -15,8 +15,8 @@
     {
       "type": "ametrin_structures:loot_container",
       "block": {
-        "Name": "minecraft:chest",
-        "Properties": {
+        "id": "minecraft:chest",
+        "properties": {
           "type": "right",
           "facing": "north",
           "waterlogged": "false"

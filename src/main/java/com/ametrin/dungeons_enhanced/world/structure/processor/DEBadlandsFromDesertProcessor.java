@@ -1,6 +1,5 @@
 package com.ametrin.dungeons_enhanced.world.structure.processor;
 
-import com.ametrin.dungeons_enhanced.registry.DEProcessorTypes;
 import com.google.common.collect.BiMap;
 import com.google.common.collect.ImmutableBiMap;
 import com.mojang.serialization.MapCodec;
@@ -11,14 +10,13 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.neoforged.neoforge.common.Tags;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class DEBadlandsFromDesertProcessor extends StructureProcessor {
+public class DEBadlandsFromDesertProcessor implements StructureProcessor {
     public static final DEBadlandsFromDesertProcessor INSTANCE = new DEBadlandsFromDesertProcessor();
     public static final MapCodec<DEBadlandsFromDesertProcessor> CODEC = MapCodec.unit(INSTANCE);
 
@@ -68,7 +66,7 @@ public class DEBadlandsFromDesertProcessor extends StructureProcessor {
     }
 
     @Override
-    protected StructureProcessorType<?> getType() {
-        return DEProcessorTypes.BADLANDS_FROM_DESERT.get();
+    public MapCodec<? extends StructureProcessor> codec() {
+        return CODEC;
     }
 }

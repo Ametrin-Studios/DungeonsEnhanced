@@ -1,25 +1,14 @@
 package com.ametrin.dungeons_enhanced.registry;
 
 import com.ametrin.dungeons_enhanced.DungeonsEnhanced;
-import net.minecraft.advancements.criterion.DataComponentMatchers;
-import net.minecraft.advancements.criterion.ItemPredicate;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderGetter;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.TradeCost;
 import net.minecraft.world.item.trading.VillagerTrade;
-import net.minecraft.world.level.storage.loot.functions.DiscardItem;
-import net.minecraft.world.level.storage.loot.functions.FilteredFunction;
-import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
-
-import java.util.List;
-import java.util.Optional;
 
 public interface DEVillagerTrades {
     ResourceKey<VillagerTrade> ELDERS_EXPLORER_MAP_TRADE = resourceKey("cartographer/2/emerald_and_compass_elders_explorer_map");
@@ -28,79 +17,48 @@ public interface DEVillagerTrades {
     ResourceKey<VillagerTrade> DESERT_EXPLORER_MAP_TRADE = resourceKey("cartographer/5/emerald_and_compass_desert_explorer_map");
 
     static Holder<VillagerTrade> bootstrap(BootstrapContext<VillagerTrade> context) {
-        var items = context.lookup(Registries.ITEM);
+        var structures = context.lookup(Registries.STRUCTURE);
 
-        context.register(ELDERS_EXPLORER_MAP_TRADE, new VillagerTrade(
+        context.register(ELDERS_EXPLORER_MAP_TRADE, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 13),
-                Optional.of(new TradeCost(Items.COMPASS, 1)),
-                new ItemStackTemplate(Items.MAP),
+                new TradeCost(Items.COMPASS, 1),
+                new ItemStackTemplate(Items.FILLED_MAP),
                 12,
                 10,
-                0.2F,
-                Optional.empty(),
-                List.of(
-                        DEExplorerMaps.ELDERS_TEMPLE,
-                        removeNotFound(items)
-                )
-        ));
+                0.2F
+        ).addModifiers(Holder.direct(DEExplorerMaps.eldersTemple(structures))).build());
 
-        context.register(CASTLE_EXPLORER_MAP_TRADE, new VillagerTrade(
+        context.register(CASTLE_EXPLORER_MAP_TRADE, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 13),
-                Optional.of(new TradeCost(Items.COMPASS, 1)),
-                new ItemStackTemplate(Items.MAP),
+                new TradeCost(Items.COMPASS, 1),
+                new ItemStackTemplate(Items.FILLED_MAP),
                 12,
                 10,
-                0.2F,
-                Optional.empty(),
-                List.of(
-                        DEExplorerMaps.CASTLE,
-                        removeNotFound(items)
-                )
-        ));
+                0.2F
+        ).addModifiers(Holder.direct(DEExplorerMaps.castle(structures))).build());
 
-        context.register(MONSTER_MAZE_EXPLORER_MAP_TRADE, new VillagerTrade(
+        context.register(MONSTER_MAZE_EXPLORER_MAP_TRADE, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 15),
-                Optional.of(new TradeCost(Items.COMPASS, 1)),
-                new ItemStackTemplate(Items.MAP),
+                new TradeCost(Items.COMPASS, 1),
+                new ItemStackTemplate(Items.FILLED_MAP),
                 12,
                 10,
-                0.2F,
-                Optional.empty(),
-                List.of(
-                        DEExplorerMaps.MONSTER_MAZE,
-                        removeNotFound(items)
-                )
-        ));
+                0.2F
+        ).addModifiers(Holder.direct(DEExplorerMaps.monsterMaze(structures))).build());
 
-        context.register(DESERT_EXPLORER_MAP_TRADE, new VillagerTrade(
+        context.register(DESERT_EXPLORER_MAP_TRADE, VillagerTrade.builder(
                 new TradeCost(Items.EMERALD, 14),
-                Optional.of(new TradeCost(Items.COMPASS, 1)),
-                new ItemStackTemplate(Items.MAP),
+                new TradeCost(Items.COMPASS, 1),
+                new ItemStackTemplate(Items.FILLED_MAP),
                 12,
                 10,
-                0.2F,
-                Optional.empty(),
-                List.of(
-                        DEExplorerMaps.DESERT_TEMPLE,
-                        removeNotFound(items)
-                )
-        ));
+                0.2F
+        ).addModifiers(Holder.direct(DEExplorerMaps.desertTemple(structures))).build());
 
         return null;
     }
 
     static ResourceKey<VillagerTrade> resourceKey(String path) {
         return ResourceKey.create(Registries.VILLAGER_TRADE, DungeonsEnhanced.locate(path));
-    }
-
-    static LootItemFunction removeNotFound(HolderGetter<Item> items) {
-        return FilteredFunction.filtered(
-                        new ItemPredicate.Builder()
-                                .of(items, Items.FILLED_MAP)
-                                .withComponents(DataComponentMatchers.Builder.components().any(DataComponents.MAP_ID).build())
-                                .build()
-                )
-                .onFail(Optional.of(DiscardItem.discardItem().build()))
-                .build();
     }
 }

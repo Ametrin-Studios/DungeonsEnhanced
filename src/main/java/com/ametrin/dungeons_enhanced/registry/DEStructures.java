@@ -13,7 +13,10 @@ import com.ametrin.structures.structure.modular.HeightAnchor;
 import com.ametrin.structures.structure.modular.HeightMode;
 import net.minecraft.util.random.Weighted;
 import net.minecraft.util.random.WeightedList;
+import net.minecraft.util.valueproviders.IntProvider;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.levelgen.GenerationStep;
@@ -178,7 +181,7 @@ public final class DEStructures {
                         )
                         .processors(List.of(RemoveFoamProcessor.WATER, DESwapDeadCoralsProcessor.INSTANCE))
                         .foundation()
-                        .spawnOverride(MobCategory.MONSTER, new StructureSpawnOverride(StructureSpawnOverride.BoundingBoxType.STRUCTURE, spawns(spawn(EntityType.GUARDIAN, 1, 2, 4))))
+                        .spawnOverride(MobCategory.MONSTER, new StructureSpawnOverride(StructureSpawnOverride.BoundingBoxType.STRUCTURE, spawns(spawn(EntityTypes.GUARDIAN, 1, new UniformInt(2, 4)))))
                         .noSpawns(StructureSpawnOverride.BoundingBoxType.STRUCTURE, MobCategory.UNDERGROUND_WATER_CREATURE, MobCategory.AXOLOTLS, MobCategory.WATER_AMBIENT, MobCategory.WATER_CREATURE)
                 )
         );
@@ -260,7 +263,7 @@ public final class DEStructures {
                         .surface()
                         .jigsaw(DETemplatePools.PILLAGER_CAMP, j -> j.size(3))
                         .terrainAdaptation(TerrainAdjustment.BEARD_BOX)
-                        .spawnOverride(MobCategory.MONSTER, new StructureSpawnOverride(StructureSpawnOverride.BoundingBoxType.STRUCTURE, spawns(spawn(EntityType.PILLAGER, 4, 2, 3), spawn(EntityType.VINDICATOR, 2, 1, 2))))
+                        .spawnOverride(MobCategory.MONSTER, new StructureSpawnOverride(StructureSpawnOverride.BoundingBoxType.STRUCTURE, spawns(spawn(EntityTypes.PILLAGER, 4, new UniformInt(2, 3)), spawn(EntityTypes.VINDICATOR, 2, new UniformInt(1, 2)))))
                 )
         );
 
@@ -273,7 +276,7 @@ public final class DEStructures {
                                 .single(t -> t.template("pirate_ship/front").offset(0, -3, 0))
                                 .single(t -> t.template("pirate_ship/back").offset(0, -3, -26))
                         )
-                        .spawnOverride(MobCategory.MONSTER, new StructureSpawnOverride(StructureSpawnOverride.BoundingBoxType.STRUCTURE, spawns(spawn(EntityType.PILLAGER, 4, 3, 4), spawn(EntityType.VINDICATOR, 3, 1, 2))))
+                        .spawnOverride(MobCategory.MONSTER, new StructureSpawnOverride(StructureSpawnOverride.BoundingBoxType.STRUCTURE, spawns(spawn(EntityTypes.PILLAGER, 4, new UniformInt(3, 4)), spawn(EntityTypes.VINDICATOR, 3, new UniformInt(1, 2)))))
                         .noSpawns(StructureSpawnOverride.BoundingBoxType.STRUCTURE, MobCategory.UNDERGROUND_WATER_CREATURE, MobCategory.AXOLOTLS, MobCategory.WATER_AMBIENT, MobCategory.WATER_CREATURE)
                 )
         );
@@ -397,7 +400,7 @@ public final class DEStructures {
                         .jigsaw(DETemplatePools.BLACK_CITADEL, j -> j.size(6).maxDistanceFromCenter(116))
                         .verticalPlacement(HeightAnchor.absolute(28))
                         .biomes(DETags.Biomes.HAS_BLACK_CITADEL)
-                        .spawnOverride(MobCategory.MONSTER, new StructureSpawnOverride(StructureSpawnOverride.BoundingBoxType.PIECE, spawns(spawn(EntityType.WITHER_SKELETON, 4, 2, 5))))
+                        .spawnOverride(MobCategory.MONSTER, new StructureSpawnOverride(StructureSpawnOverride.BoundingBoxType.PIECE, spawns(spawn(EntityTypes.WITHER_SKELETON, 4, new UniformInt(2, 5)))))
                         .step(GenerationStep.Decoration.UNDERGROUND_STRUCTURES) // needs to generate after the basalt
                         .terrainAdaptation(TerrainAdjustment.BEARD_BOX)
                         .processors(DEProcessorLists.BLACK_CITADEL)
@@ -410,7 +413,7 @@ public final class DEStructures {
         return WeightedList.of(spawns);
     }
 
-    private static Weighted<MobSpawnSettings.SpawnerData> spawn(EntityType<?> entity, int weight, int min, int max) {
-        return new Weighted<>(new MobSpawnSettings.SpawnerData(entity, min, max), weight);
+    private static Weighted<MobSpawnSettings.SpawnerData> spawn(EntityType<?> entity, int weight, IntProvider count) {
+        return new Weighted<>(new MobSpawnSettings.SpawnerData(entity, count), weight);
     }
 }

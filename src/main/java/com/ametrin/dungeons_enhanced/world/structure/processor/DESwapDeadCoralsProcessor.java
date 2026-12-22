@@ -1,6 +1,5 @@
 package com.ametrin.dungeons_enhanced.world.structure.processor;
 
-import com.ametrin.dungeons_enhanced.registry.DEProcessorTypes;
 import com.google.common.collect.ImmutableMap;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
@@ -9,13 +8,12 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
-import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 
-public final class DESwapDeadCoralsProcessor extends StructureProcessor {
+public final class DESwapDeadCoralsProcessor implements StructureProcessor {
     public static final DESwapDeadCoralsProcessor INSTANCE = new DESwapDeadCoralsProcessor();
     public static final MapCodec<DESwapDeadCoralsProcessor> CODEC = MapCodec.unit(INSTANCE);
 
@@ -45,7 +43,7 @@ public final class DESwapDeadCoralsProcessor extends StructureProcessor {
             .put(Blocks.DEAD_TUBE_CORAL_WALL_FAN, Blocks.TUBE_CORAL_WALL_FAN)
             .build();
 
-    private DESwapDeadCoralsProcessor() { }
+    private DESwapDeadCoralsProcessor() {}
 
     @Override
     public StructureTemplate.StructureBlockInfo process(LevelReader level, BlockPos pos, BlockPos pos2, StructureTemplate.StructureBlockInfo existing, StructureTemplate.StructureBlockInfo placed, StructurePlaceSettings settings, @Nullable StructureTemplate template) {
@@ -56,7 +54,7 @@ public final class DESwapDeadCoralsProcessor extends StructureProcessor {
     }
 
     @Override
-    protected StructureProcessorType<?> getType() {
-        return DEProcessorTypes.SWAP_DEAD_CORALS.get();
+    public MapCodec<? extends StructureProcessor> codec() {
+        return CODEC;
     }
 }
