@@ -3,8 +3,9 @@
 - add 6 new Desert Tomb pieces
 - use blocks from Block Variants when installed
 - made Pillager Camps a little smaller
-- update German and Portuguese translations
+- updated translations
 - requires Ametrin Structures 0.4.1-beta or above
+- (26.3) requires NeoForge 26.3.0.111 or above
 - (26.1) requires NeoForge 26.1.2.129 or above
 - (1.21.1) requires NeoForge 21.1.253 or above
 
