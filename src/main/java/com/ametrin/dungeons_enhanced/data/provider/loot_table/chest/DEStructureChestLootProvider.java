@@ -501,20 +501,16 @@ public final class DEStructureChestLootProvider extends ExtendedLootSubProvider 
                 )
         );
 
-        output.accept(
-                DELootTables.Catacombs.POT,
-                lootTable()
-                        .withPool(
-                                lootPool()
-                                        .setRolls(exactly(1))
-                                        .add(lootTableItem(Items.COPPER_INGOT).apply(setCount(between(1, 3))).setWeight(125))
-                                        .add(lootTableItem(Items.ARROW).apply(setCount(between(2, 8))).setWeight(100))
-                                        .add(lootTableItem(Items.IRON_INGOT).apply(setCount(between(1, 2))).setWeight(100))
-                                        .add(lootTableItem(Items.ROTTEN_FLESH).apply(setCount(between(1, 2))).setWeight(100))
-                                        .add(lootTableItem(Items.DIAMOND).apply(setCount(between(1, 2))).setWeight(5))
-                                        .add(lootTableItem(Items.EMERALD_BLOCK).apply(setCount(exactly(1))).setWeight(5))
-                                        .add(lootTableItem(Items.DIAMOND_BLOCK).apply(setCount(exactly(1))).setWeight(1))
-                        )
+        output.accept(DELootTables.Catacombs.POT, lootTable()
+                .withPool(lootPool().setRolls(exactly(1))
+                        .add(lootTableItem(Items.COPPER_INGOT).apply(setCount(between(1, 3))).setWeight(125))
+                        .add(lootTableItem(Items.ARROW).apply(setCount(between(2, 8))).setWeight(100))
+                        .add(lootTableItem(Items.IRON_INGOT).apply(setCount(between(1, 2))).setWeight(100))
+                        .add(lootTableItem(Items.ROTTEN_FLESH).apply(setCount(between(1, 2))).setWeight(100))
+                        .add(lootTableItem(Items.DIAMOND).apply(setCount(between(1, 2))).setWeight(5))
+                        .add(lootTableItem(Items.EMERALD_BLOCK).apply(setCount(exactly(1))).setWeight(5))
+                        .add(lootTableItem(Items.DIAMOND_BLOCK).apply(setCount(exactly(1))).setWeight(1))
+                )
         );
     }
 
@@ -993,7 +989,20 @@ public final class DEStructureChestLootProvider extends ExtendedLootSubProvider 
                         .add(item(Items.RABBIT_FOOT))
                         .add(item(Items.NAME_TAG).when(randomChance(0.5f)))
                         .add(item(Items.GOLDEN_APPLE))
-                        .add(enchantedItem(Items.BOOK, one(), enchantments, between(6, 13)))));
+                        .add(enchantedItem(Items.BOOK, one(), enchantments, between(6, 13))))
+                .withPool(lootPool().setRolls(between(1, 2))
+                        .add(potion(Potions.HEALING, one()).setWeight(3))
+                        .add(potion(Potions.SWIFTNESS, one()).setWeight(2))
+                        .add(potion(Potions.FIRE_RESISTANCE, one()).setWeight(2))
+                        .add(potion(Potions.WATER_BREATHING, one()).setWeight(2))
+                        .add(potion(Potions.NIGHT_VISION, one()).setWeight(2))
+                        .add(potion(Potions.INVISIBILITY, one()))
+                        .add(splashPotion(Potions.POISON, one()).setWeight(3))
+                        .add(splashPotion(Potions.HARMING, one()).setWeight(2))
+                        .add(splashPotion(Potions.SLOWNESS, one()).setWeight(2))
+                        .add(splashPotion(Potions.WEAKNESS, one()).setWeight(2))
+                )
+        );
     }
 
     private void fuel() {

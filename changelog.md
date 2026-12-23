@@ -1,3 +1,11 @@
+## 7.0.4-beta
+- loot table tweaks including recently added items
+- Explorer Maps in Pirate Ships and Pillager Camps
+- new loot tables for the Catacombs laboratory, the Pirate Ship captain and Desert Tomb pots
+- fixed missing chests, barrels and mobs in the Pirate Ship and Monster Maze
+- (data packs) renamed loot table `chests/pirate_ship` to `chests/pirate_ship/deck`
+- requires Ametrin Structures 0.4.2-beta or above
+
 ## 7.0.3-beta
 - rename Large Dungeon to Catacombs and add 4 new pieces
 - add 6 new Desert Tomb pieces
