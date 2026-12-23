@@ -151,7 +151,7 @@ public final class DEMonsterMazeChestLootProvider extends ExtendedLootSubProvide
                         .add(item(Items.DIAMOND_LEGGINGS).apply(enchantWithLevels(enchantments, between(12, 16)).when(randomChance(0.7f))))
                         .add(item(Items.DIAMOND_BOOTS).apply(enchantWithLevels(enchantments, between(12, 16)).when(randomChance(0.7f))))
                 )
-                .withPool(LootPool.lootPool().setRolls(between(0, 1))
+                .withPool(LootPool.lootPool().setRolls(one()).when(randomChance(0.4f))
                         .add(item(Items.MUSIC_DISC_11))
                         .add(item(Items.MUSIC_DISC_BLOCKS))
                         .add(item(Items.MUSIC_DISC_CAT))

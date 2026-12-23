@@ -11,6 +11,7 @@ import static com.ametrinstudios.ametrin.data.LootTableProviderHelper.*;
 import static net.minecraft.world.level.storage.loot.LootPool.lootPool;
 import static net.minecraft.world.level.storage.loot.LootTable.lootTable;
 import static net.minecraft.world.level.storage.loot.entries.LootItem.lootTableItem;
+import static net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition.randomChance;
 import static net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.between;
 
 
@@ -52,14 +53,15 @@ public final class DECastleChestLootProvider extends ExtendedLootSubProvider {
                 .withPool(lootPool().setRolls(between(8, 14))
                         .add(lootTableItem(Items.BOOK).setWeight(2))
                         .add(lootTableItem(Items.WRITABLE_BOOK).setWeight(2))
-                        .add(lootTableItem(Items.WOOL.pick(DyeColor.WHITE)).setWeight(3))
+                        .add(lootTableItem(Items.WOOL.white()).setWeight(2))
+                        .add(lootTableItem(Items.WOOL_SLAB.white()))
                         .add(lootTableItem(Items.STRING).setWeight(3))
                         .add(lootTableItem(Items.COBWEB).setWeight(3))
-                        .add(lootTableItem(Items.NAME_TAG).setWeight(3))
+                        .add(lootTableItem(Items.NAME_TAG))
                         .add(lootTableItem(Items.EXPERIENCE_BOTTLE).setWeight(2))
                         .add(lootTableItem(Items.AMETHYST_SHARD))
                         .add(lootTableItem(Items.MAP).setWeight(2)))
-                .withPool(lootPool().setRolls(between(0, 1))
+                .withPool(lootPool().setRolls(one()).when(randomChance(0.2f))
                         .add(lootTableItem(Items.MUSIC_DISC_STRAD))
                         .add(lootTableItem(Items.MUSIC_DISC_STAL))
                         .add(lootTableItem(Items.MUSIC_DISC_MELLOHI))
@@ -71,14 +73,16 @@ public final class DECastleChestLootProvider extends ExtendedLootSubProvider {
                         .add(lootTableItem(Items.MUSIC_DISC_WARD))
                         .add(lootTableItem(Items.MUSIC_DISC_13))
                         .add(lootTableItem(Items.MUSIC_DISC_11))
-                        .add(lootTableItem(Items.MUSIC_DISC_WAIT))));
+                        .add(lootTableItem(Items.MUSIC_DISC_WAIT))
+                )
+        );
 
         output.accept(DELootTables.Castle.CELLAR, lootTable()
                 .withPool(lootPool().setRolls(between(8, 17))
                         .add(lootTableItem(Items.BONE).setWeight(14))
                         .add(lootTableItem(Items.ROTTEN_FLESH).setWeight(9))
                         .add(lootTableItem(Items.REDSTONE).setWeight(3))
-                        .add(lootTableItem(Items.WOOL.pick(DyeColor.RED)))
+                        .add(lootTableItem(Items.WOOL_SLAB.pick(DyeColor.RED)))
                         .add(lootTableItem(Items.CARPET.pick(DyeColor.RED)).setWeight(2))
                         .add(lootTableItem(Items.IRON_NUGGET).setWeight(20))
                         .add(lootTableItem(Items.STONE_HOE).setWeight(3))
@@ -166,8 +170,10 @@ public final class DECastleChestLootProvider extends ExtendedLootSubProvider {
 
         output.accept(DELootTables.Castle.QUARTERS, lootTable()
                 .withPool(lootPool().setRolls(between(7, 15))
-                        .add(lootTableItem(Items.WOOL.pick(DyeColor.WHITE)).setWeight(4))
-                        .add(lootTableItem(Items.CARPET.pick(DyeColor.WHITE)).setWeight(5))
+                        .add(lootTableItem(Items.WOOL.white()).setWeight(3))
+                        .add(lootTableItem(Items.WOOL_SLAB.white()).setWeight(2))
+                        .add(lootTableItem(Items.WOOL_STAIRS.white()))
+                        .add(lootTableItem(Items.CARPET.white()).setWeight(3))
                         .add(lootTableItem(Items.PAPER).setWeight(4))
                         .add(lootTableItem(Items.STRING).setWeight(5))
                         .add(lootTableItem(Items.EMERALD).setWeight(3))

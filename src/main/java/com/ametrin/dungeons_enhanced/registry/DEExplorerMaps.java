@@ -3,6 +3,7 @@ package com.ametrin.dungeons_enhanced.registry;
 import com.ametrin.dungeons_enhanced.data.DETags;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
+import net.minecraft.tags.StructureTags;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
 import net.minecraft.world.level.storage.loot.functions.ExplorationMapFunction;
@@ -86,6 +87,29 @@ public final class DEExplorerMaps {
         return SequenceFunction.of(List.of(
                 Holder.direct(ExplorationMapFunction.makeExplorationMap(structures.getOrThrow(DETags.Structures.ON_MUSHROOM_HOUSE_EXPLORER_MAPS))
                         .setMapDecoration(MapDecorationTypes.TARGET_X)
+                        .setSearchRadius(50)
+                        .setSkipKnownStructures(false)
+                        .build()),
+                discardItemIfItsNot(anyValidMap())
+        ));
+    }
+
+    public static LootItemFunction buriedTreasure(HolderGetter<Structure> structures) {
+        return SequenceFunction.of(List.of(
+                Holder.direct(ExplorationMapFunction.makeExplorationMap(structures.getOrThrow(StructureTags.ON_TREASURE_MAPS))
+                        .setMapDecoration(MapDecorationTypes.RED_X)
+                        .setZoom((byte) 1)
+                        .setSearchRadius(50)
+                        .setSkipKnownStructures(false)
+                        .build()),
+                discardItemIfItsNot(anyValidMap())
+        ));
+    }
+
+    public static LootItemFunction woodlandMansion(HolderGetter<Structure> structures) {
+        return SequenceFunction.of(List.of(
+                Holder.direct(ExplorationMapFunction.makeExplorationMap(structures.getOrThrow(StructureTags.ON_WOODLAND_MANSION_MAPS))
+                        .setMapDecoration(MapDecorationTypes.WOODLAND_MANSION)
                         .setSearchRadius(50)
                         .setSkipKnownStructures(false)
                         .build()),

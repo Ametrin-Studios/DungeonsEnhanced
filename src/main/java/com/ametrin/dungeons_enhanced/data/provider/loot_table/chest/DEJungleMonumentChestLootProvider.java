@@ -97,11 +97,10 @@ public final class DEJungleMonumentChestLootProvider extends ExtendedLootSubProv
                         .add(lootTableItem(Items.IRON_BOOTS))
                         .add(lootTableItem(Items.GOLDEN_AXE))
                 )
-                .withPool(lootPool().setRolls(one())
+                .withPool(lootPool().setRolls(one()).when(randomChance(0.3f))
                         .add(lootTableItem(Items.PITCHER_POD))
                         .add(lootTableItem(Items.TORCHFLOWER_SEEDS))
                         .add(lootTableItem(Items.BRUSH))
-                        .when(randomChance(0.3f))
                 )
         );
 
@@ -142,7 +141,6 @@ public final class DEJungleMonumentChestLootProvider extends ExtendedLootSubProv
                                         .add(lootTableItem(Items.AXOLOTL_BUCKET).apply(setComponent(DataComponents.AXOLOTL_VARIANT, Axolotl.Variant.GOLD)).setWeight(22))
                                         .add(lootTableItem(Items.AXOLOTL_BUCKET).apply(setComponent(DataComponents.AXOLOTL_VARIANT, Axolotl.Variant.CYAN)).setWeight(22))
                                         .add(lootTableItem(Items.AXOLOTL_BUCKET).apply(setComponent(DataComponents.AXOLOTL_VARIANT, Axolotl.Variant.BLUE)).setWeight(12))
-//                        .add(lootTableItem(Items.AXOLOTL_BUCKET).apply(setComponent(DataComponents.BUCKET_ENTITY_DATA, CustomData.of(Util.make(new CompoundTag(), tag -> tag.putInt("Variant", Axolotl.Variant.BLUE.getId())))))
                         )
         );
 

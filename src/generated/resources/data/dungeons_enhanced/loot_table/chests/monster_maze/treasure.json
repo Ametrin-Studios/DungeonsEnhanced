@@ -285,6 +285,10 @@
       }
     },
     {
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.4
+      },
       "entries": [
         {
           "type": "minecraft:item",
@@ -335,11 +339,7 @@
           "name": "minecraft:music_disc_ward"
         }
       ],
-      "rolls": {
-        "type": "minecraft:uniform",
-        "max": 1,
-        "min": 0
-      }
+      "rolls": 1
     },
     {
       "entries": [

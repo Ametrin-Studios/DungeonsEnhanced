@@ -16,7 +16,11 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:white_wool",
-          "weight": 3
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:white_wool_slab"
         },
         {
           "type": "minecraft:item",
@@ -30,8 +34,7 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:name_tag",
-          "weight": 3
+          "name": "minecraft:name_tag"
         },
         {
           "type": "minecraft:item",
@@ -55,6 +58,10 @@
       }
     },
     {
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.2
+      },
       "entries": [
         {
           "type": "minecraft:item",
@@ -105,11 +112,7 @@
           "name": "minecraft:music_disc_wait"
         }
       ],
-      "rolls": {
-        "type": "minecraft:uniform",
-        "max": 1,
-        "min": 0
-      }
+      "rolls": 1
     }
   ],
   "random_sequence": "dungeons_enhanced:chests/castle/bedroom"

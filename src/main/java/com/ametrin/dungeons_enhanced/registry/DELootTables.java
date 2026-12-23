@@ -28,6 +28,7 @@ public interface DELootTables {
 
     interface Catacombs {
         ResourceKey<LootTable> CHEST = chest("catacombs");
+        ResourceKey<LootTable> LABORATORY = chest("catacombs/laboratory");
         ResourceKey<LootTable> POT = create("pots/catacombs");
     }
 
@@ -45,6 +46,7 @@ public interface DELootTables {
     interface DesertTomb {
         ResourceKey<LootTable> CORRIDOR = chest("desert_tomb/corridor");
         ResourceKey<LootTable> SARCOPHAGUS = chest("desert_tomb/sarcophagus");
+        ResourceKey<LootTable> POT = create("pots/desert_tomb");
     }
 
     interface DungeonVariant {
@@ -98,7 +100,10 @@ public interface DELootTables {
         ResourceKey<LootTable> KITCHEN = chest("pillager_camp/kitchen");
     }
 
-    ResourceKey<LootTable> PIRATE_SHIP = chest("pirate_ship");
+    interface PirateShip {
+        ResourceKey<LootTable> DECK = chest("pirate_ship/deck");
+        ResourceKey<LootTable> CAPTAIN = chest("pirate_ship/captain");
+    }
 
     interface Ruined {
         ResourceKey<LootTable> DEFAULT = chest("ruined/default");

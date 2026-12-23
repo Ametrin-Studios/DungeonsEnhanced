@@ -202,6 +202,19 @@
         }
       ],
       "rolls": 1
+    },
+    {
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.05
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:music_disc_pigstep"
+        }
+      ],
+      "rolls": 1
     }
   ],
   "random_sequence": "dungeons_enhanced:chests/black_citadel/treasure"

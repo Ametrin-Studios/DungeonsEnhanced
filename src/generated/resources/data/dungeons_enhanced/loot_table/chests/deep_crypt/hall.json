@@ -355,6 +355,19 @@
         }
       ],
       "rolls": 1
+    },
+    {
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.025
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:music_disc_otherside"
+        }
+      ],
+      "rolls": 1
     }
   ],
   "random_sequence": "dungeons_enhanced:chests/deep_crypt/hall"

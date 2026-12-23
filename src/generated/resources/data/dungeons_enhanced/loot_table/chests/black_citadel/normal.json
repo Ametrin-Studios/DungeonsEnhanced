@@ -4,6 +4,9 @@
     {
       "entries": [
         {
+          "type": "minecraft:empty"
+        },
+        {
           "type": "minecraft:item",
           "name": "minecraft:mushroom_stew",
           "weight": 6
@@ -25,9 +28,6 @@
           "type": "minecraft:item",
           "name": "minecraft:iron_ingot",
           "weight": 5
-        },
-        {
-          "type": "minecraft:empty"
         },
         {
           "type": "minecraft:item",
@@ -144,7 +144,7 @@
       "entries": [
         {
           "type": "minecraft:empty",
-          "weight": 65
+          "weight": 66
         },
         {
           "type": "minecraft:item",

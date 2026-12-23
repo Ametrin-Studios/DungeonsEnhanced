@@ -4,12 +4,12 @@ import com.ametrin.dungeons_enhanced.registry.DELootTables;
 import com.ametrinstudios.ametrin.data.provider.loot_table.ExtendedLootSubProvider;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.functions.SetStewEffectFunction;
 import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
 
 import static com.ametrinstudios.ametrin.data.LootTableProviderHelper.*;
+import static net.minecraft.world.level.storage.loot.LootPool.lootPool;
 import static net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction.randomApplicableEnchantment;
 import static net.minecraft.world.level.storage.loot.functions.SetItemDamageFunction.setDamage;
 import static net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition.randomChance;
@@ -24,7 +24,7 @@ public final class DEBlackCitadelChestLootProvider extends ExtendedLootSubProvid
     @Override
     public void run() {
         output.accept(DELootTables.BlackCitadel.KITCHEN, LootTable.lootTable()
-                .withPool(LootPool.lootPool().setRolls(between(10, 17))
+                .withPool(lootPool().setRolls(between(10, 17))
                         .add(item(Items.LEATHER).setWeight(5))
                         .add(item(Items.WARPED_FUNGUS).setWeight(4))
                         .add(item(Items.WARPED_FUNGUS_ON_A_STICK).setWeight(3))
@@ -49,12 +49,12 @@ public final class DEBlackCitadelChestLootProvider extends ExtendedLootSubProvid
         );
 
         output.accept(DELootTables.BlackCitadel.NORMAL, LootTable.lootTable()
-                .withPool(LootPool.lootPool().setRolls(between(11, 16))
+                .withPool(lootPool().setRolls(between(11, 16))
+                        .add(empty(1))
                         .add(item(Items.MUSHROOM_STEW).setWeight(6))
                         .add(item(Items.STRING).setWeight(7))
                         .add(enchantedItem(Items.BOOK, one(), enchantments))
                         .add(item(Items.IRON_INGOT).setWeight(5))
-                        .add(empty(1))
                         .add(item(Items.MAGMA_CREAM).setWeight(5))
                         .add(item(Items.FIRE_CHARGE).setWeight(5))
                         .add(item(Items.GOLDEN_HELMET).setWeight(2))
@@ -71,18 +71,18 @@ public final class DEBlackCitadelChestLootProvider extends ExtendedLootSubProvid
                         .add(item(Items.SPECTRAL_ARROW, between(1, 5)).setWeight(9))
                         .add(item(Items.QUARTZ, between(1, 3)).setWeight(17))
                 )
-                .withPool(LootPool.lootPool().setRolls(one())
+                .withPool(lootPool().setRolls(one())
                         .add(empty(33))
                         .add(item(Items.BURN_POTTERY_SHERD))
                 )
-                .withPool(LootPool.lootPool().setRolls(one())
-                        .add(empty(65))
+                .withPool(lootPool().setRolls(one())
+                        .add(empty(66))
                         .add(item(Items.SKULL_BANNER_PATTERN))
                 )
         );
 
         output.accept(DELootTables.BlackCitadel.NORMAL_ALT, LootTable.lootTable()
-                .withPool(LootPool.lootPool().setRolls(between(0, 1))
+                .withPool(lootPool().setRolls(between(0, 1))
                         .add(enchantedItem(Items.DIAMOND_SHOVEL, one(), enchantments).apply(setDamage(ContextFloatProviders.between(0.15f, 0.8f))).setWeight(15))
                         .add(enchantedItem(Items.DIAMOND_PICKAXE, one(), enchantments).apply(setDamage(ContextFloatProviders.between(0.15f, 0.95f))).setWeight(12))
                         .add(item(Items.NETHERITE_SCRAP).setWeight(8))
@@ -93,7 +93,7 @@ public final class DEBlackCitadelChestLootProvider extends ExtendedLootSubProvid
                         .add(item(Items.GOLDEN_CARROT, between(8, 17)).setWeight(10))
                         .add(item(Items.GOLDEN_APPLE).setWeight(10))
                 )
-                .withPool(LootPool.lootPool().setRolls(between(3, 4))
+                .withPool(lootPool().setRolls(between(3, 4))
                         .add(enchantedItem(Items.GOLDEN_AXE, one(), enchantments))
                         .add(item(Items.CRYING_OBSIDIAN, between(1, 5)))
                         .add(item(Items.GLOWSTONE, between(3, 6)))
@@ -109,14 +109,14 @@ public final class DEBlackCitadelChestLootProvider extends ExtendedLootSubProvid
                         .add(item(Items.CRIMSON_FUNGUS, between(2, 7)))
                         .add(item(Items.CRIMSON_ROOTS, between(2, 7)))
                 )
-                .withPool(LootPool.lootPool().setRolls(one())
-                        .add(empty(65))
+                .withPool(lootPool().setRolls(one())
+                        .add(empty(66))
                         .add(item(Items.RIB_ARMOR_TRIM_SMITHING_TEMPLATE))
                 )
         );
 
         output.accept(DELootTables.BlackCitadel.TREASURE, LootTable.lootTable()
-                .withPool(LootPool.lootPool().setRolls(between(13, 17))
+                .withPool(lootPool().setRolls(between(13, 17))
                         .add(item(Items.STRING).setWeight(5))
                         .add(item(Items.WITHER_ROSE).setWeight(3))
                         .add(item(Items.OBSIDIAN, between(1, 4)).setWeight(13))
@@ -136,22 +136,25 @@ public final class DEBlackCitadelChestLootProvider extends ExtendedLootSubProvid
                         .add(item(Items.DIAMOND).setWeight(3))
                         .add(item(Items.GOLD_INGOT, between(1, 3)).setWeight(20))
                 )
-                .withPool(LootPool.lootPool().setRolls(one())
+                .withPool(lootPool().setRolls(one())
                         .add(empty(5))
                         .add(item(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE))
                 )
-                .withPool(LootPool.lootPool().setRolls(one())
+                .withPool(lootPool().setRolls(one())
                         .add(empty(11))
                         .add(item(Items.RIB_ARMOR_TRIM_SMITHING_TEMPLATE))
                 )
-                .withPool(LootPool.lootPool().setRolls(one())
+                .withPool(lootPool().setRolls(one())
                         .add(empty(14))
                         .add(item(Items.PIGLIN_BANNER_PATTERN))
+                )
+                .withPool(lootPool().setRolls(one()).when(randomChance(0.05f))
+                        .add(item(Items.MUSIC_DISC_PIGSTEP))
                 )
         );
 
         output.accept(DELootTables.BlackCitadel.TREASURE_ALT, LootTable.lootTable()
-                .withPool(LootPool.lootPool().setRolls(between(2, 4))
+                .withPool(lootPool().setRolls(between(2, 4))
                         .add(item(Items.NETHERITE_INGOT).setWeight(15))
                         .add(item(Items.ANCIENT_DEBRIS).setWeight(10))
                         .add(item(Items.NETHERITE_SCRAP).setWeight(8))
@@ -164,7 +167,7 @@ public final class DEBlackCitadelChestLootProvider extends ExtendedLootSubProvid
                         .add(item(Items.DIAMOND, between(2, 6)).setWeight(5))
                         .add(item(Items.ENCHANTED_GOLDEN_APPLE).setWeight(2))
                 )
-                .withPool(LootPool.lootPool().setRolls(between(3, 4))
+                .withPool(lootPool().setRolls(between(3, 4))
                         .add(item(Items.SPECTRAL_ARROW, between(12, 25)))
                         .add(item(Items.GOLD_BLOCK, between(2, 5)))
                         .add(item(Items.IRON_BLOCK, between(2, 5)))
@@ -175,15 +178,19 @@ public final class DEBlackCitadelChestLootProvider extends ExtendedLootSubProvid
                         .add(item(Items.GILDED_BLACKSTONE, between(5, 15)))
                         .add(item(Items.MAGMA_CREAM, between(3, 8)))
                 )
-                .withPool(LootPool.lootPool().setRolls(one())
+                .withPool(lootPool().setRolls(one())
                         .add(empty(8))
                         .add(item(Items.SKULL_BANNER_PATTERN))
                 )
-                .withPool(LootPool.lootPool().setRolls(one())
+                .withPool(lootPool().setRolls(one())
                         .add(empty(5))
                         .add(item(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE))
                 )
-                .withPool(LootPool.lootPool().setRolls(one())
+                .withPool(lootPool().setRolls(one())
+                        .add(empty(12))
+                        .add(item(Items.SNOUT_ARMOR_TRIM_SMITHING_TEMPLATE))
+                )
+                .withPool(lootPool().setRolls(one())
                         .add(empty(14))
                         .add(item(Items.PIGLIN_BANNER_PATTERN))
                 )

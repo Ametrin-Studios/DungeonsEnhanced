@@ -2,7 +2,6 @@ package com.ametrin.dungeons_enhanced.data.provider.loot_table.chest;
 
 import com.ametrin.dungeons_enhanced.registry.DELootTables;
 import com.ametrinstudios.ametrin.data.provider.loot_table.ExtendedLootSubProvider;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -64,12 +63,21 @@ public final class DEIcePitChestLootProvider extends ExtendedLootSubProvider {
                         .add(item(Items.SOUL_TORCH, between(2, 3)).setWeight(3))
                 )
                 .withPool(LootPool.lootPool().setRolls(between(3, 6))
-                        .add(item(Items.WOOL.pick(DyeColor.WHITE)).setWeight(2))
-                        .add(item(Items.WOOL.pick(DyeColor.BROWN)))
-                        .add(item(Items.WOOL.pick(DyeColor.LIGHT_BLUE)))
-                        .add(item(Items.WOOL.pick(DyeColor.LIGHT_GRAY)))
-                        .add(item(Items.WOOL.pick(DyeColor.GRAY)))
+                        .add(item(Items.WOOL.white()))
+                        .add(item(Items.WOOL_SLAB.white()))
+                        .add(item(Items.WOOL.brown()))
+                        .add(item(Items.WOOL_SLAB.brown()))
+                        .add(item(Items.WOOL.lightBlue()))
+                        .add(item(Items.WOOL_SLAB.lightBlue()))
+                        .add(item(Items.WOOL.lightGray()))
+                        .add(item(Items.WOOL_SLAB.lightGray()))
+                        .add(item(Items.WOOL.gray()))
+                        .add(item(Items.WOOL_SLAB.gray()))
                 )
+                // TODO: enable in 26.4
+//                .withPool(LootPool.lootPool().setRolls(one()).when(randomChance(0.3f))
+//                        .add(item(Items.MUSIC_DISC_FLURRY))
+//                )
         );
 
         output.accept(DELootTables.IcePit.FOOD, LootTable.lootTable()

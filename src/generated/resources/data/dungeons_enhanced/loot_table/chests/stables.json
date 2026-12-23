@@ -7,12 +7,17 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:leather_horse_armor",
-          "weight": 4
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:copper_horse_armor",
+          "weight": 2
         },
         {
           "type": "minecraft:item",
           "name": "minecraft:iron_horse_armor",
-          "weight": 3
+          "weight": 2
         },
         {
           "type": "minecraft:item",

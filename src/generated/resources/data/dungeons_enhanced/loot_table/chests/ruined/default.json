@@ -49,6 +49,10 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:golden_apple"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:straw_bed"
         }
       ],
       "rolls": {
@@ -269,7 +273,7 @@
     {
       "condition": {
         "type": "minecraft:random_chance",
-        "chance": 0.7
+        "chance": 0.65
       },
       "entries": [
         {

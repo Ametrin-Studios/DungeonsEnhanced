@@ -120,6 +120,10 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:brown_mushroom_block"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:shelf_mushroom"
         }
       ],
       "rolls": {
@@ -137,6 +141,27 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:friend_pottery_sherd"
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.25
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:music_disc_mall"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:music_disc_far"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:music_disc_chirp"
         }
       ],
       "rolls": 1
