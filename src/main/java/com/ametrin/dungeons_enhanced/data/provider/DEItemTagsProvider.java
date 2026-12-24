@@ -1,6 +1,5 @@
 package com.ametrin.dungeons_enhanced.data.provider;
 
-import com.ametrin.dungeons_enhanced.DungeonsEnhanced;
 import com.ametrin.dungeons_enhanced.registry.DEItems;
 import com.ametrinstudios.ametrin.data.provider.ExtendedItemTagsProvider;
 import net.minecraft.core.HolderLookup;
@@ -11,7 +10,7 @@ import java.util.concurrent.CompletableFuture;
 
 public final class DEItemTagsProvider extends ExtendedItemTagsProvider {
     public DEItemTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {
-        super(output, lookup, DungeonsEnhanced.MOD_ID);
+        super(output, lookup);
     }
 
     @Override

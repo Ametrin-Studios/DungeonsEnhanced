@@ -41,7 +41,7 @@ public class DEBadlandsFromDesertProcessor implements StructureProcessor {
             List<StructureTemplate.StructureBlockInfo> processedBlockInfos,
             StructurePlaceSettings settings) {
 
-        var biome = level.getUncachedNoiseBiome(
+        var biome = level.getUncachedBiome(
                 QuartPos.fromBlock(offset.getX()),
                 QuartPos.fromBlock(offset.getY()),
                 QuartPos.fromBlock(offset.getZ())

@@ -17,7 +17,7 @@ public final class DEPaleMonsterMazeProcessor implements StructureProcessor {
     public static final MapCodec<DEPaleMonsterMazeProcessor> CODEC = MapCodec.unit(INSTANCE);
 
     @Override
-    public StructureTemplate.StructureBlockInfo process(LevelReader level, BlockPos targetPosition, BlockPos referencePos, StructureTemplate.StructureBlockInfo originalBlockInfo, StructureTemplate.StructureBlockInfo processedBlockInfo, StructurePlaceSettings settings, @Nullable StructureTemplate template) {
+    public StructureTemplate.StructureBlockInfo processBlock(LevelReader level, BlockPos targetPosition, BlockPos referencePos, StructureTemplate.StructureBlockInfo originalBlockInfo, StructureTemplate.StructureBlockInfo processedBlockInfo, StructurePlaceSettings settings, @Nullable StructureTemplate template) {
         if (processedBlockInfo.state().is(Blocks.DARK_OAK_LEAVES)) {
             return new StructureTemplate.StructureBlockInfo(processedBlockInfo.pos(), Blocks.PALE_OAK_LEAVES.defaultBlockState().setValue(LeavesBlock.PERSISTENT, true), null);
         }

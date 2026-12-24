@@ -55,12 +55,12 @@ public final class DungeonsEnhanced {
     }
 
     public static void gatherData(GatherDataEvent.Client event) {
-        event.createProvider(DEModelProvider::new);
-        event.createProvider(DEItemTagsProvider::new);
-        event.createProvider(DEBiomeTagsProvider::new);
-        event.createProvider(DEVillagerTradesTagsProvider::new);
-        event.createProvider(DEStructureTagsProvider::new);
-        event.createProvider(DEDataMapProvider::new);
+        event.addProvider(DEModelProvider::new);
+        event.addProvider(DEItemTagsProvider::new);
+        event.addProvider(DEBiomeTagsProvider::new);
+        event.addProvider(DEVillagerTradesTagsProvider::new);
+        event.addProvider(DEStructureTagsProvider::new);
+        event.addProvider(DEDataMapProvider::new);
 //        event.addProvider(new StructureTemplateUpdater(event.getInputs()));
     }
 

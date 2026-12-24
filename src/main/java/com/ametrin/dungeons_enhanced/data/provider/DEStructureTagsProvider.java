@@ -1,6 +1,5 @@
 package com.ametrin.dungeons_enhanced.data.provider;
 
-import com.ametrin.dungeons_enhanced.DungeonsEnhanced;
 import com.ametrin.dungeons_enhanced.data.DETags;
 import com.ametrin.dungeons_enhanced.registry.DEStructures;
 import com.ametrin.structures.registry.ASTags;
@@ -14,7 +13,7 @@ import java.util.concurrent.CompletableFuture;
 
 public final class DEStructureTagsProvider extends StructureTagsProvider {
     public DEStructureTagsProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookup) {
-        super(output, lookup, DungeonsEnhanced.MOD_ID);
+        super(output, lookup);
     }
 
     @Override

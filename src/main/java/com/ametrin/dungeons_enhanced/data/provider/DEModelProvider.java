@@ -1,6 +1,5 @@
 package com.ametrin.dungeons_enhanced.data.provider;
 
-import com.ametrin.dungeons_enhanced.DungeonsEnhanced;
 import com.ametrin.dungeons_enhanced.registry.DEItems;
 import com.ametrinstudios.ametrin.data.provider.ExtendedModelProvider;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -13,7 +12,7 @@ import net.minecraft.world.item.Items;
 
 public final class DEModelProvider extends ExtendedModelProvider {
     public DEModelProvider(PackOutput output) {
-        super(output, DungeonsEnhanced.MOD_ID);
+        super(output);
     }
 
     @Override

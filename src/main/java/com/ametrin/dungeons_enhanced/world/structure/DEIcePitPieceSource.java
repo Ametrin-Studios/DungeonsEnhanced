@@ -25,12 +25,12 @@ public final class DEIcePitPieceSource implements PieceSource {
     public static final MapCodec<DEIcePitPieceSource> CODEC = MapCodec.unit(INSTANCE);
 
     private static final PieceSources.WeightedSource ROOMS = new PieceSources.WeightedSource(WeightedList.of(
-            new Weighted<>(new PieceSources.SingleSource(new TemplateEntry(new ExtendedSinglePoolElement(Either.left(locate("ice_pit/var1")), ExtendedSinglePoolElement.NO_PROCESSORS, StructureTemplatePool.Projection.RIGID, Optional.empty(), true, Optional.empty(), TerrainBox.template()), new BlockPos(-17, -31, -17))), 1),
-            new Weighted<>(new PieceSources.SingleSource(new TemplateEntry(new ExtendedSinglePoolElement(Either.left(locate("ice_pit/var2")), ExtendedSinglePoolElement.NO_PROCESSORS, StructureTemplatePool.Projection.RIGID, Optional.empty(), true, Optional.empty(), TerrainBox.template()), new BlockPos(-17, -31, -17))), 1),
-            new Weighted<>(new PieceSources.SingleSource(new TemplateEntry(new ExtendedSinglePoolElement(Either.left(locate("ice_pit/var3")), ExtendedSinglePoolElement.NO_PROCESSORS, StructureTemplatePool.Projection.RIGID, Optional.empty(), true, Optional.empty(), TerrainBox.template()), new BlockPos(-17, -36, -17))), 1)
+            new Weighted<>(new PieceSources.SingleSource(new TemplateEntry(new ExtendedSinglePoolElement(Either.left(locate("ice_pit/var1")), ExtendedSinglePoolElement.NO_PROCESSORS, StructureTemplatePool.Projection.RIGID, Optional.empty(), Optional.empty(), true, Optional.empty(), TerrainBox.template()), new BlockPos(-17, -31, -17))), 1),
+            new Weighted<>(new PieceSources.SingleSource(new TemplateEntry(new ExtendedSinglePoolElement(Either.left(locate("ice_pit/var2")), ExtendedSinglePoolElement.NO_PROCESSORS, StructureTemplatePool.Projection.RIGID, Optional.empty(), Optional.empty(), true, Optional.empty(), TerrainBox.template()), new BlockPos(-17, -31, -17))), 1),
+            new Weighted<>(new PieceSources.SingleSource(new TemplateEntry(new ExtendedSinglePoolElement(Either.left(locate("ice_pit/var3")), ExtendedSinglePoolElement.NO_PROCESSORS, StructureTemplatePool.Projection.RIGID, Optional.empty(), Optional.empty(), true, Optional.empty(), TerrainBox.template()), new BlockPos(-17, -36, -17))), 1)
     ));
 
-    private static final TemplateEntry ENTRANCE = new TemplateEntry(new ExtendedSinglePoolElement(Either.left(locate("ice_pit/top")), ExtendedSinglePoolElement.NO_PROCESSORS, StructureTemplatePool.Projection.RIGID, Optional.empty(), true, Optional.empty(), TerrainBox.template()), new BlockPos(0, -25, 0));
+    private static final TemplateEntry ENTRANCE = new TemplateEntry(new ExtendedSinglePoolElement(Either.left(locate("ice_pit/top")), ExtendedSinglePoolElement.NO_PROCESSORS, StructureTemplatePool.Projection.RIGID, Optional.empty(), Optional.empty(), true, Optional.empty(), TerrainBox.template()), new BlockPos(0, -25, 0));
 
     @Override
     public void appendPieces(StructurePiecesBuilder builder, Context context) {

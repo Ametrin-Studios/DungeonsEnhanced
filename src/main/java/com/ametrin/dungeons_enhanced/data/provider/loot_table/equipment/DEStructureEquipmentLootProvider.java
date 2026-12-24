@@ -13,6 +13,8 @@ import net.minecraft.world.level.storage.loot.functions.SetComponentsFunction;
 import net.minecraft.world.level.storage.loot.functions.SetEnchantmentsFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
 
+import java.util.List;
+
 import static com.ametrinstudios.ametrin.data.LootTableProviderHelper.*;
 import static net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders.exactly;
 
@@ -29,8 +31,8 @@ public final class DEStructureEquipmentLootProvider extends ExtendedLootSubProvi
     }
 
     private void deepCrypt() {
-        var black = new DyedItemColor(DyeColor.BLACK.getTextureDiffuseColor() & 0xFFFFFF);
-        var red = new DyedItemColor(DyeColor.RED.getTextureDiffuseColor() & 0xFFFFFF);
+        var black = DyedItemColor.applyDyes((DyedItemColor) null, List.of(DyeColor.BLACK));
+        var red = DyedItemColor.applyDyes((DyedItemColor) null, List.of(DyeColor.RED));
         output.accept(DELootTables.DeepCrypt.EQUIPMENT_SKELETON, LootTable.lootTable()
                 .withPool(LootPool.lootPool().setRolls(one())
                         .add(item(Items.BOW).setWeight(3))
