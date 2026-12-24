@@ -11,6 +11,7 @@
   "pieces": {
     "type": "dungeons_enhanced:ice_pit"
   },
+  "processors": "dungeons_enhanced:ice_pit",
   "spawn_overrides": {},
   "step": "surface_structures"
 }

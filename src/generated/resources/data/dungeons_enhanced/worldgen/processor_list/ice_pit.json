@@ -1,0 +1,63 @@
+{
+  "processors": [
+    {
+      "conditions": [
+        {
+          "type": "neoforge:mod_loaded",
+          "modid": "block_variants"
+        }
+      ],
+      "processor_type": "ametrin_structures:conditional",
+      "processors": [
+        {
+          "chance": 0.1,
+          "change_to": "block_variants:cracked_stone_brick_stairs",
+          "condition": "minecraft:stone_brick_stairs",
+          "preserve_state": true,
+          "processor_type": "ametrin_structures:replace_block"
+        },
+        {
+          "chance": 0.1,
+          "change_to": "block_variants:cracked_stone_brick_slab",
+          "condition": "minecraft:stone_brick_slab",
+          "preserve_state": true,
+          "processor_type": "ametrin_structures:replace_block"
+        },
+        {
+          "chance": 0.1,
+          "change_to": "block_variants:cracked_stone_brick_wall",
+          "condition": "minecraft:stone_brick_wall",
+          "preserve_state": true,
+          "processor_type": "ametrin_structures:replace_block"
+        }
+      ]
+    },
+    {
+      "chance": 0.2,
+      "change_to": [
+        {
+          "data": "minecraft:cracked_stone_bricks",
+          "weight": 4
+        },
+        {
+          "data": "minecraft:packed_ice_bricks",
+          "weight": 2
+        },
+        {
+          "data": "minecraft:packed_ice",
+          "weight": 2
+        },
+        {
+          "data": "minecraft:blue_ice",
+          "weight": 1
+        },
+        {
+          "data": "minecraft:snow_bricks",
+          "weight": 1
+        }
+      ],
+      "condition": "minecraft:stone_bricks",
+      "processor_type": "ametrin_structures:replace_block"
+    }
+  ]
+}

@@ -128,7 +128,20 @@
             }
           },
           "name": "minecraft:snowball",
-          "weight": 5
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 2,
+              "min": 1
+            }
+          },
+          "name": "minecraft:ice_ball",
+          "weight": 2
         },
         {
           "type": "minecraft:item",
@@ -147,6 +160,14 @@
           "type": "minecraft:item",
           "name": "minecraft:flint",
           "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:ice_crystal"
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:chiseled_packed_ice"
         }
       ],
       "rolls": {

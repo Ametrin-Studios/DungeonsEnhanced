@@ -3,18 +3,18 @@
     {
       "data": {
         "entity": {
-          "id": "minecraft:parched"
-        }
-      },
-      "weight": 2
-    },
-    {
-      "data": {
-        "entity": {
           "id": "minecraft:husk"
         }
       },
       "weight": 3
+    },
+    {
+      "data": {
+        "entity": {
+          "id": "minecraft:parched"
+        }
+      },
+      "weight": 2
     }
   ]
 }

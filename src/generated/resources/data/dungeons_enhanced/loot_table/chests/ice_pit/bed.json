@@ -137,6 +137,19 @@
         "max": 6,
         "min": 3
       }
+    },
+    {
+      "condition": {
+        "type": "minecraft:random_chance",
+        "chance": 0.3
+      },
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:music_disc_flurry"
+        }
+      ],
+      "rolls": 1
     }
   ],
   "random_sequence": "dungeons_enhanced:chests/ice_pit/bed"

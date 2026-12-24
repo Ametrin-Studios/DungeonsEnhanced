@@ -4,36 +4,36 @@ import com.ametrin.structures.processor.ReplaceBlockProcessor;
 import net.minecraft.world.level.block.Blocks;
 
 public final class DEProcessors {
-    public static final ReplaceBlockProcessor CRACK_BLACKSTONE_10 = new ReplaceBlockProcessor(ReplaceBlockProcessor.Condition.of(Blocks.POLISHED_BLACKSTONE_BRICKS), 0.1f, Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS.defaultBlockState());
-    public static final ReplaceBlockProcessor CRACK_NETHER_BRICKS_10 = new ReplaceBlockProcessor(ReplaceBlockProcessor.Condition.of(Blocks.NETHER_BRICKS), 0.1f, Blocks.CRACKED_NETHER_BRICKS.defaultBlockState());
-    public static final ReplaceBlockProcessor AIR_TO_COBWEB_2 = new ReplaceBlockProcessor(ReplaceBlockProcessor.Condition.of(Blocks.AIR), 0.02f, Blocks.COBWEB.defaultBlockState());
+    public static final ReplaceBlockProcessor CRACK_BLACKSTONE_10 = ReplaceBlockProcessor.replace(Blocks.POLISHED_BLACKSTONE_BRICKS).chance(0.1f).with(Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS).build();
+    public static final ReplaceBlockProcessor CRACK_NETHER_BRICKS_10 = ReplaceBlockProcessor.replace(Blocks.NETHER_BRICKS).chance(0.1f).with(Blocks.CRACKED_NETHER_BRICKS).build();
+    public static final ReplaceBlockProcessor AIR_TO_COBWEB_2 = ReplaceBlockProcessor.replace(Blocks.AIR).chance(0.02f).with(Blocks.COBWEB).build();
 
     public static ReplaceBlockProcessor mossifyCobblestone(float chance) {
-        return new ReplaceBlockProcessor(ReplaceBlockProcessor.Condition.of(Blocks.COBBLESTONE), chance, Blocks.MOSSY_COBBLESTONE.defaultBlockState());
+        return ReplaceBlockProcessor.replace(Blocks.COBBLESTONE).chance(chance).with(Blocks.MOSSY_COBBLESTONE).build();
     }
 
     public static ReplaceBlockProcessor mossifyCobblestoneStairs(float chance) {
-        return new ReplaceBlockProcessor(ReplaceBlockProcessor.Condition.of(Blocks.COBBLESTONE_STAIRS), chance, Blocks.MOSSY_COBBLESTONE_STAIRS.defaultBlockState(), true);
+        return ReplaceBlockProcessor.replace(Blocks.COBBLESTONE_STAIRS).chance(chance).with(Blocks.MOSSY_COBBLESTONE_STAIRS).preserveState().build();
     }
 
     public static ReplaceBlockProcessor mossifyCobblestoneSlabs(float chance) {
-        return new ReplaceBlockProcessor(ReplaceBlockProcessor.Condition.of(Blocks.COBBLESTONE_SLAB), chance, Blocks.MOSSY_COBBLESTONE_SLAB.defaultBlockState(), true);
+        return ReplaceBlockProcessor.replace(Blocks.COBBLESTONE_SLAB).chance(chance).with(Blocks.MOSSY_COBBLESTONE_SLAB).preserveState().build();
     }
 
     public static ReplaceBlockProcessor mossifyCobblestoneWalls(float chance) {
-        return new ReplaceBlockProcessor(ReplaceBlockProcessor.Condition.of(Blocks.COBBLESTONE_WALL), chance, Blocks.MOSSY_COBBLESTONE_WALL.defaultBlockState(), true);
+        return ReplaceBlockProcessor.replace(Blocks.COBBLESTONE_WALL).chance(chance).with(Blocks.MOSSY_COBBLESTONE_WALL).preserveState().build();
     }
 
-    public static final ReplaceBlockProcessor MOSSY_STONE_BRICKS_30 = new ReplaceBlockProcessor(ReplaceBlockProcessor.Condition.of(Blocks.STONE_BRICKS), 0.3f, Blocks.MOSSY_STONE_BRICKS.defaultBlockState(), true);
-    public static final ReplaceBlockProcessor MOSSY_STONE_BRICK_STAIRS_30 = new ReplaceBlockProcessor(ReplaceBlockProcessor.Condition.of(Blocks.STONE_BRICK_STAIRS), 0.3f, Blocks.MOSSY_STONE_BRICK_STAIRS.defaultBlockState(), true);
-    public static final ReplaceBlockProcessor MOSSY_STONE_BRICK_SLAB_30 = new ReplaceBlockProcessor(ReplaceBlockProcessor.Condition.of(Blocks.STONE_BRICK_SLAB), 0.3f, Blocks.MOSSY_STONE_BRICK_SLAB.defaultBlockState(), true);
-    public static final ReplaceBlockProcessor MOSSY_STONE_BRICK_WALL_30 = new ReplaceBlockProcessor(ReplaceBlockProcessor.Condition.of(Blocks.STONE_BRICK_WALL), 0.3f, Blocks.MOSSY_STONE_BRICK_WALL.defaultBlockState(), true);
+    public static final ReplaceBlockProcessor MOSSY_STONE_BRICKS_30 = ReplaceBlockProcessor.replace(Blocks.STONE_BRICKS).chance(0.3f).with(Blocks.MOSSY_STONE_BRICKS).preserveState().build();
+    public static final ReplaceBlockProcessor MOSSY_STONE_BRICK_STAIRS_30 = ReplaceBlockProcessor.replace(Blocks.STONE_BRICK_STAIRS).chance(0.3f).with(Blocks.MOSSY_STONE_BRICK_STAIRS).preserveState().build();
+    public static final ReplaceBlockProcessor MOSSY_STONE_BRICK_SLAB_30 = ReplaceBlockProcessor.replace(Blocks.STONE_BRICK_SLAB).chance(0.3f).with(Blocks.MOSSY_STONE_BRICK_SLAB).preserveState().build();
+    public static final ReplaceBlockProcessor MOSSY_STONE_BRICK_WALL_30 = ReplaceBlockProcessor.replace(Blocks.STONE_BRICK_WALL).chance(0.3f).with(Blocks.MOSSY_STONE_BRICK_WALL).preserveState().build();
 
     public static ReplaceBlockProcessor crackStoneBricks(float chance) {
-        return new ReplaceBlockProcessor(ReplaceBlockProcessor.Condition.of(Blocks.STONE_BRICKS), chance, Blocks.CRACKED_STONE_BRICKS.defaultBlockState());
+        return ReplaceBlockProcessor.replace(Blocks.STONE_BRICKS).chance(chance).with(Blocks.CRACKED_STONE_BRICKS).build();
     }
 
-    public static final ReplaceBlockProcessor CRACK_DEEPSLATE_BRICKS_20 = new ReplaceBlockProcessor(ReplaceBlockProcessor.Condition.of(Blocks.DEEPSLATE_BRICKS), 0.2f, Blocks.CRACKED_DEEPSLATE_BRICKS.defaultBlockState());
-    public static final ReplaceBlockProcessor CRACK_DEEPSLATE_TILES_20 = new ReplaceBlockProcessor(ReplaceBlockProcessor.Condition.of(Blocks.DEEPSLATE_TILES), 0.2f, Blocks.CRACKED_DEEPSLATE_TILES.defaultBlockState());
+    public static final ReplaceBlockProcessor CRACK_DEEPSLATE_BRICKS_20 = ReplaceBlockProcessor.replace(Blocks.DEEPSLATE_BRICKS).chance(0.2f).with(Blocks.CRACKED_DEEPSLATE_BRICKS).build();
+    public static final ReplaceBlockProcessor CRACK_DEEPSLATE_TILES_20 = ReplaceBlockProcessor.replace(Blocks.DEEPSLATE_TILES).chance(0.2f).with(Blocks.CRACKED_DEEPSLATE_TILES).build();
 
 }

@@ -12,15 +12,15 @@ import java.util.List;
 
 public final class DEBlockVariantsProcessors {
     public static ReplaceBlockProcessor crackStoneBrickStairs(float chance) {
-        return new ReplaceBlockProcessor(ReplaceBlockProcessor.Condition.of(Blocks.STONE_BRICK_STAIRS), chance, BVBlocks.CRACKED_STONE_BRICKS.pick(BlockFamily.Variant.STAIRS).get().defaultBlockState(), true);
+        return ReplaceBlockProcessor.replace(Blocks.STONE_BRICK_STAIRS).chance(chance).with(BVBlocks.CRACKED_STONE_BRICKS.pick(BlockFamily.Variant.STAIRS)).preserveState().build();
     }
 
     public static ReplaceBlockProcessor crackStoneBrickSlabs(float chance) {
-        return new ReplaceBlockProcessor(ReplaceBlockProcessor.Condition.of(Blocks.STONE_BRICK_SLAB), chance, BVBlocks.CRACKED_STONE_BRICKS.pick(BlockFamily.Variant.SLAB).get().defaultBlockState(), true);
+        return ReplaceBlockProcessor.replace(Blocks.STONE_BRICK_SLAB).chance(chance).with(BVBlocks.CRACKED_STONE_BRICKS.pick(BlockFamily.Variant.SLAB)).preserveState().build();
     }
 
     public static ReplaceBlockProcessor crackStoneBrickWalls(float chance) {
-        return new ReplaceBlockProcessor(ReplaceBlockProcessor.Condition.of(Blocks.STONE_BRICK_WALL), chance, BVBlocks.CRACKED_STONE_BRICKS.pick(BlockFamily.Variant.WALL).get().defaultBlockState(), true);
+        return ReplaceBlockProcessor.replace(Blocks.STONE_BRICK_WALL).chance(chance).with(BVBlocks.CRACKED_STONE_BRICKS.pick(BlockFamily.Variant.WALL)).preserveState().build();
     }
 
     public static ConditionalProcessor conditionalCrackStoneBrickVariants(float chance) {

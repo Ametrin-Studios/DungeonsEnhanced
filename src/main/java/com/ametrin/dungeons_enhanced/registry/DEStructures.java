@@ -211,6 +211,7 @@ public final class DEStructures {
                         .surface()
                         .filterHeightRange(0, 110)
                         .pieces(_ -> DEIcePitPieceSource.INSTANCE)
+                        .processors(DEProcessorLists.ICE_PIT)
                 )
         );
 

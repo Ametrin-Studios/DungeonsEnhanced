@@ -1,12 +1,22 @@
 {
+  "max_nearby_entities": 4,
+  "required_player_range": 12,
   "spawn_potentials": [
+    {
+      "data": {
+        "entity": {
+          "id": "minecraft:frostbite"
+        }
+      },
+      "weight": 1
+    },
     {
       "data": {
         "entity": {
           "id": "minecraft:stray"
         }
       },
-      "weight": 2
+      "weight": 1
     }
   ]
 }

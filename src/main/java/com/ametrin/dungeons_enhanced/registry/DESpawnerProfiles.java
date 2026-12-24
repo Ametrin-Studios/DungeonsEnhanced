@@ -63,12 +63,15 @@ public final class DESpawnerProfiles {
                 .build());
 
         context.register(key("undead_desert"), SpawnerProfile.builder()
-                .add(EntityTypes.PARCHED, 2)
                 .add(EntityTypes.HUSK, 3)
+                .add(EntityTypes.PARCHED, 2)
                 .build());
 
         context.register(key("undead_frozen"), SpawnerProfile.builder()
-                .add(EntityTypes.STRAY, 2)
+                .add(EntityTypes.FROSTBITE, 1)
+                .add(EntityTypes.STRAY, 1)
+                .maxNearbyEntities(4)
+                .requiredPlayerRange(12)
                 .build());
     }
 
